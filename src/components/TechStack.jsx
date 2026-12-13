@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeftRight,
   Atom,
   Box,
   Braces,
@@ -68,6 +69,7 @@ export default function TechStack() {
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [flyOutDir, setFlyOutDir] = useState(0);
+  const [dbSwapped, setDbSwapped] = useState(false);
   const [activeAccordionIndex, setActiveAccordionIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(false);
   const [glideDir, setGlideDir] = useState(0);
@@ -727,14 +729,57 @@ export default function TechStack() {
               </div>
             ) : isDatabaseView && filteredTechStack.length >= 2 ? (
               (() => {
-                const leftItem = filteredTechStack[0];
-                const rightItem = filteredTechStack[1];
+                const sqlItem = filteredTechStack[0];
+                const mongoItem = filteredTechStack[1];
+                const leftItem = dbSwapped ? mongoItem : sqlItem;
+                const rightItem = dbSwapped ? sqlItem : mongoItem;
                 const LeftIcon = iconMap[leftItem.icon] || Code2;
                 const RightIcon = iconMap[rightItem.icon] || Code2;
 
+                const renderQueryDrawer = (item) => {
+                  const isSql = item.name.toLowerCase().includes('sql');
+                  return isSql ? (
+                    <div className="db-query-drawer" aria-hidden="true">
+                      <div className="db-query-head">
+                        <span className="db-query-dot" />
+                        <span>SQL QUERY</span>
+                      </div>
+                      <code className="db-query-code">
+                        <span className="q-kw">SELECT</span> *{' '}
+                        <span className="q-kw">FROM</span> users
+                        <br />
+                        <span className="q-kw">WHERE</span> active ={' '}
+                        <span className="q-val">TRUE</span>;
+                        <span className="q-cursor" />
+                      </code>
+                    </div>
+                  ) : (
+                    <div className="db-query-drawer" aria-hidden="true">
+                      <div className="db-query-head">
+                        <span className="db-query-dot is-nosql" />
+                        <span>MQL QUERY</span>
+                      </div>
+                      <code className="db-query-code">
+                        db.users.<span className="q-fn">find</span>({'{ '}
+                        <span className="q-key">active</span>:{' '}
+                        <span className="q-val">true</span>
+                        {' }'})
+                        <br />.<span className="q-fn">sort</span>({'{ '}
+                        <span className="q-key">updatedAt</span>:{' '}
+                        <span className="q-num">-1</span>
+                        {' }'});
+                        <span className="q-cursor" />
+                      </code>
+                    </div>
+                  );
+                };
+
                 return (
                   <div className="db-twin-wrap">
-                    <div className="db-twin-slot db-twin-slot-left">
+                    <div
+                      key={`left-${leftItem.name}`}
+                      className="db-twin-slot db-twin-slot-left db-swap-anim-left"
+                    >
                       <div
                         className="techstack-card db-twin-card"
                         style={{ '--card-accent': leftItem.accentColor }}
@@ -770,60 +815,31 @@ export default function TechStack() {
                         <p className="techstack-card-desc">
                           {leftItem.description}
                         </p>
+
+                        {renderQueryDrawer(leftItem)}
                       </div>
                       <div className="db-twin-shadow" />
                     </div>
 
-                    <div className="db-twin-bridge" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 110 64"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
+                    <div className="db-swap-center">
+                      <button
+                        type="button"
+                        className={`db-swap-btn${dbSwapped ? ' is-swapped' : ''}`}
+                        onClick={() => {
+                          setDbSwapped((prev) => !prev);
+                          playBubbleSound(dbSwapped ? 1 : 4);
+                        }}
+                        aria-label="สลับตำแหน่งการ์ดฐานข้อมูล"
+                        title="สลับฝั่ง MySQL ⇄ MongoDB"
                       >
-                        <defs>
-                          <linearGradient
-                            id="dbBridgeGrad"
-                            x1="0%"
-                            y1="50%"
-                            x2="100%"
-                            y2="50%"
-                          >
-                            <stop offset="0%" stopColor="#f97316" stopOpacity="0.45" />
-                            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.95" />
-                            <stop offset="100%" stopColor="#a855f7" stopOpacity="0.45" />
-                          </linearGradient>
-                        </defs>
-                        <path
-                          d="M 4 32 C 32 14, 78 50, 106 32"
-                          stroke="url(#dbBridgeGrad)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M 4 32 C 32 50, 78 14, 106 32"
-                          stroke="rgba(255, 255, 255, 0.55)"
-                          strokeWidth="1.2"
-                          strokeDasharray="4 6"
-                          strokeLinecap="round"
-                        />
-                        <circle r="4" fill="#ffffff" className="db-bridge-pulse-a">
-                          <animateMotion
-                            dur="2.8s"
-                            repeatCount="indefinite"
-                            path="M 4 32 C 32 14, 78 50, 106 32"
-                          />
-                        </circle>
-                        <circle r="3.2" fill="#f27c8c" className="db-bridge-pulse-b">
-                          <animateMotion
-                            dur="3.4s"
-                            repeatCount="indefinite"
-                            path="M 106 32 C 78 14, 32 50, 4 32"
-                          />
-                        </circle>
-                      </svg>
+                        <ArrowLeftRight size={18} strokeWidth={2.2} />
+                      </button>
                     </div>
 
-                    <div className="db-twin-slot db-twin-slot-right">
+                    <div
+                      key={`right-${rightItem.name}`}
+                      className="db-twin-slot db-twin-slot-right db-swap-anim-right"
+                    >
                       <div
                         className="techstack-card db-twin-card"
                         style={{ '--card-accent': rightItem.accentColor }}
@@ -859,6 +875,8 @@ export default function TechStack() {
                         <p className="techstack-card-desc">
                           {rightItem.description}
                         </p>
+
+                        {renderQueryDrawer(rightItem)}
                       </div>
                       <div className="db-twin-shadow" />
                     </div>
