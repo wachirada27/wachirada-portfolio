@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
   const [roleText, setRoleText] = useState(personalInfo.roles[0]);
+  const floatRef = useRef(null);
 
   useEffect(() => {
     let roleIdx = 0;
@@ -33,6 +34,108 @@ export default function Hero() {
 
     timerId = setTimeout(typewrite, 800);
     return () => clearTimeout(timerId);
+  }, []);
+
+  /* ---------- Buoyant water-push physics for the floating swim ring ---------- */
+  useEffect(() => {
+    const el = floatRef.current;
+    if (!el) return undefined;
+
+    let ox = 0;
+    let oy = 0;
+    let vx = 0;
+    let vy = 0;
+    let rot = 0;
+    let vRot = 0;
+    const mouse = { x: -9999, y: -9999, active: false };
+
+    const onMove = (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    };
+    const onLeave = () => {
+      mouse.active = false;
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+
+    let animId;
+    const step = () => {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const baseX = cx - ox;
+      const baseY = cy - oy;
+
+      let beingPushed = false;
+      if (mouse.active) {
+        const dx = cx - mouse.x;
+        const dy = cy - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        const pushRadius = 270;
+        if (dist < pushRadius && dist > 1) {
+          beingPushed = true;
+          const strength = Math.pow(1 - dist / pushRadius, 1.25);
+          const push = strength * 4.4;
+          vx += (dx / dist) * push;
+          vy += (dy / dist) * push;
+          vRot += (dx / dist) * strength * 0.85;
+        }
+      }
+
+      // Very gentle return only when left alone; let it glide away freely when pushed!
+      const spring = beingPushed ? 0.0012 : 0.0055;
+      vx += -ox * spring;
+      vy += -oy * spring;
+      vRot += -rot * 0.02;
+
+      vx *= 0.93;
+      vy *= 0.93;
+      vRot *= 0.9;
+
+      ox += vx;
+      oy += vy;
+      rot += vRot;
+
+      // Softly bounce/keep inside viewport bounds so it never disappears off-screen
+      const pad = 175;
+      const targetX = baseX + ox;
+      const targetY = baseY + oy;
+      if (targetX < pad) {
+        ox = pad - baseX;
+        vx = Math.abs(vx) * 0.45;
+      } else if (targetX > window.innerWidth - pad) {
+        ox = window.innerWidth - pad - baseX;
+        vx = -Math.abs(vx) * 0.45;
+      }
+      if (targetY < pad) {
+        oy = pad - baseY;
+        vy = Math.abs(vy) * 0.45;
+      } else if (targetY > window.innerHeight - pad) {
+        oy = window.innerHeight - pad - baseY;
+        vy = -Math.abs(vy) * 0.45;
+      }
+
+      const maxOffset = 280;
+      const len = Math.hypot(ox, oy);
+      if (len > maxOffset) {
+        ox = (ox / len) * maxOffset;
+        oy = (oy / len) * maxOffset;
+      }
+
+      el.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      animId = requestAnimationFrame(step);
+    };
+
+    animId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+    };
   }, []);
 
   const handleImageClick = (e) => {
@@ -141,15 +244,151 @@ export default function Hero() {
           </div>
 
           <div className="hero-image">
-            <div className="hero-img-wrapper">
-              <div className="hero-img-ring" />
-              <div className="hero-img-ring-2" />
-              <div className="hero-img-circle" onClick={handleImageClick}>
-                <img src={personalInfo.imgPath} alt={personalInfo.fullName} />
-              </div>
-              <div className="hero-badge">
-                <span className="hero-badge-icon">🎓</span>
-                <span>{personalInfo.badgeText}</span>
+            <div ref={floatRef} style={{ willChange: 'transform' }}>
+              <div className="hero-img-wrapper">
+                <div className="hero-img-ring" />
+                <div className="hero-img-ring-2" />
+
+                {/* Lifebuoy grab-rope loops, knotted tie-ins & top strap */}
+                <svg
+                  className="hero-buoy-rope"
+                  viewBox="0 0 500 500"
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    inset: '-95px',
+                    width: 'calc(100% + 190px)',
+                    height: 'calc(100% + 190px)',
+                    pointerEvents: 'none',
+                    zIndex: 3,
+                    overflow: 'visible',
+                  }}
+                >
+                  <defs>
+                    <filter id="ropeShadow" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="2" dy="5" stdDeviation="3.5" floodColor="#0e6076" floodOpacity="0.26" />
+                    </filter>
+                    <filter id="waterBlur" x="-15%" y="-15%" width="130%" height="130%">
+                      <feGaussianBlur stdDeviation="0.9" />
+                    </filter>
+                  </defs>
+
+                  {/* 1. Submerged sections of the rope dipping underneath the turquoise water */}
+                  <g fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#waterBlur)" opacity="0.72">
+                    {/* Bottom sagging arc submerged in water */}
+                    <path
+                      d="M 118 378 C 166 426, 226 446, 286 442"
+                      stroke="#5fa8b8"
+                      strokeWidth="7.5"
+                    />
+                    <path
+                      d="M 118 378 C 166 426, 226 446, 286 442"
+                      stroke="#bfe6ec"
+                      strokeWidth="4.4"
+                    />
+                    <path
+                      d="M 118 378 C 166 426, 226 446, 286 442"
+                      stroke="rgba(42, 128, 146, 0.45)"
+                      strokeWidth="5"
+                      strokeDasharray="2 5.5"
+                    />
+
+                    {/* Lower-right sagging slack submerged in water */}
+                    <path
+                      d="M 416 356 C 446 338, 456 322, 438 296"
+                      stroke="#5fa8b8"
+                      strokeWidth="7.2"
+                    />
+                    <path
+                      d="M 416 356 C 446 338, 456 322, 438 296"
+                      stroke="#bfe6ec"
+                      strokeWidth="4.2"
+                    />
+
+                    {/* Left outer slack bend dipping into water */}
+                    <path
+                      d="M 88 154 C 60 160, 54 172, 70 198"
+                      stroke="#5fa8b8"
+                      strokeWidth="7.2"
+                    />
+                    <path
+                      d="M 88 154 C 60 160, 54 172, 70 198"
+                      stroke="#bfe6ec"
+                      strokeWidth="4.2"
+                    />
+                  </g>
+
+                  {/* Delicate white water-surface meniscus rings where the rope enters/exits the water */}
+                  <g fill="none" stroke="rgba(255, 255, 255, 0.82)" strokeWidth="1.4">
+                    {[
+                      [118, 378, 12, 5, 38],
+                      [286, 442, 13, 5, -10],
+                      [416, 356, 11, 4.5, -35],
+                      [438, 296, 11, 4.5, -75],
+                      [88, 154, 10, 4, -45],
+                      [70, 198, 10, 4, 72],
+                    ].map(([mx, my, rx, ry, rot], i) => (
+                      <ellipse
+                        key={i}
+                        cx={mx}
+                        cy={my}
+                        rx={rx}
+                        ry={ry}
+                        transform={`rotate(${rot}, ${mx}, ${my})`}
+                      />
+                    ))}
+                  </g>
+
+                  {/* 2. Dry above-water braided rope segments */}
+                  <g filter="url(#ropeShadow)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    {/* Top-right -> Top -> Top-left -> Left-upper dry arc */}
+                    <path
+                      d="M 88 154 C 118 118, 138 66, 182 70 C 204 54, 232 46, 268 48 C 344 52, 414 114, 434 176 C 448 218, 448 260, 438 296 M 416 356 C 402 396, 378 422, 326 436 C 312 440, 299 442, 286 442 M 118 378 C 98 358, 82 334, 72 308 C 56 276, 58 234, 70 198"
+                      stroke="#cbc2b6"
+                      strokeWidth="6.5"
+                    />
+                    <path
+                      d="M 88 154 C 118 118, 138 66, 182 70 C 204 54, 232 46, 268 48 C 344 52, 414 114, 434 176 C 448 218, 448 260, 438 296 M 416 356 C 402 396, 378 422, 326 436 C 312 440, 299 442, 286 442 M 118 378 C 98 358, 82 334, 72 308 C 56 276, 58 234, 70 198"
+                      stroke="#f8f4ee"
+                      strokeWidth="4.2"
+                    />
+                    {/* Fine braided diagonal twist texture */}
+                    <path
+                      d="M 88 154 C 118 118, 138 66, 182 70 C 204 54, 232 46, 268 48 C 344 52, 414 114, 434 176 C 448 218, 448 260, 438 296 M 416 356 C 402 396, 378 422, 326 436 C 312 440, 299 442, 286 442 M 118 378 C 98 358, 82 334, 72 308 C 56 276, 58 234, 70 198"
+                      stroke="rgba(130, 115, 102, 0.36)"
+                      strokeWidth="5.2"
+                      strokeDasharray="1.8 5.2"
+                    />
+
+                    {/* 4 recessed rope tie-in V-loops tucked neatly into the swim ring (like photo) */}
+                    {[
+                      { nx: 189, ny: 84, ox: 182, oy: 70, rot: -112 },
+                      { nx: 416, ny: 186, ox: 434, oy: 176, rot: -20 },
+                      { nx: 318, ny: 414, ox: 326, oy: 436, rot: 70 },
+                      { nx: 92, ny: 312, ox: 72, oy: 308, rot: 162 },
+                    ].map((pt, idx) => (
+                      <g key={idx}>
+                        {/* Small recessed oval notch on buoy rim */}
+                        <ellipse
+                          cx={pt.nx}
+                          cy={pt.ny}
+                          rx="6"
+                          ry="10"
+                          transform={`rotate(${pt.rot}, ${pt.nx}, ${pt.ny})`}
+                          fill="rgba(145, 52, 70, 0.24)"
+                        />
+                        {/* Rope loop dipping cleanly into the notch */}
+                        <line x1={pt.ox} y1={pt.oy} x2={pt.nx} y2={pt.ny} stroke="#c8bfb3" strokeWidth="6.2" />
+                        <line x1={pt.ox} y1={pt.oy} x2={pt.nx} y2={pt.ny} stroke="#f8f4ee" strokeWidth="3.8" />
+                        <circle cx={pt.nx} cy={pt.ny} r="3.4" fill="#e5ddd3" stroke="#b9afa3" strokeWidth="1" />
+                      </g>
+                    ))}
+                  </g>
+                </svg>
+
+                <div className="hero-img-circle" onClick={handleImageClick}>
+                  <img src={personalInfo.imgPath} alt={personalInfo.fullName} />
+                </div>
               </div>
             </div>
           </div>

@@ -24,6 +24,30 @@ export default function Education() {
     return () => observer.disconnect();
   }, []);
 
+  const handleCardMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    const rotX = (-py * 10).toFixed(2);
+    const rotY = (px * 10).toFixed(2);
+
+    card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+    card.style.setProperty('--my', `${y.toFixed(1)}px`);
+    card.style.transition =
+      'transform 0.12s ease-out, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease';
+    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+  };
+
+  const handleCardLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.transition =
+      'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease';
+    card.style.transform = '';
+  };
+
   return (
     <section id="education">
       <div className="container">
@@ -37,87 +61,61 @@ export default function Education() {
           ref={cardRef}
           className={`edu-card${isAssembled ? ' is-assembled' : ''}`}
           data-aos="zoom-in"
+          onMouseMove={handleCardMove}
+          onMouseLeave={handleCardLeave}
         >
           <div className="edu-icon" aria-hidden="true">
             <svg
               className="edu-cap-svg"
-              viewBox="0 0 64 64"
+              viewBox="0 0 48 48"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              {/* ชิ้นที่ 1: ตัวฐานหมวก (ขึ้นมาจากด้านล่าง) */}
+              {/* Clean minimal monoline academic mortarboard */}
               <path
                 className="edu-cap-part edu-cap-base"
-                d="M17 31.5V41.5C17 45.2 23.7 48.5 32 48.5C40.3 48.5 47 45.2 47 41.5V31.5L32 38.5L17 31.5Z"
-                fill="#4A2538"
-              />
-              {/* ชิ้นที่ 2: แผ่นบนหมวกสี่เหลี่ยม (ลอยลงมาจากด้านบน) */}
-              <path
-                className="edu-cap-part edu-cap-top"
-                d="M32 14L6 26L32 38L58 26L32 14Z"
-                fill="#2F1825"
-                stroke="#FFE3EE"
-                strokeWidth="1.5"
+                d="M12 24.5V31.5C12 34.4 17.4 36.8 24 36.8C30.6 36.8 36 34.4 36 31.5V24.5"
+                stroke="#162a3a"
+                strokeWidth="2.1"
+                strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              {/* ชิ้นที่ 3: กระดุมกลางหมวก (เด้งขึ้นตรงกลาง) */}
+              <path
+                className="edu-cap-part edu-cap-top"
+                d="M24 12L6 20.5L24 29L42 20.5L24 12Z"
+                fill="rgba(22, 42, 58, 0.06)"
+                stroke="#162a3a"
+                strokeWidth="2.1"
+                strokeLinejoin="round"
+              />
               <circle
                 className="edu-cap-part edu-cap-button"
-                cx="32"
-                cy="25.5"
-                r="2.8"
-                fill="#FBCFE8"
+                cx="24"
+                cy="20.5"
+                r="1.9"
+                fill="#df5870"
               />
-              {/* ชิ้นที่ 4: พู่หมวก (แกว่งเข้ามาด้านขวา) */}
               <g className="edu-cap-part edu-cap-tassel">
                 <path
-                  d="M32 25.5L49 30.5V40"
-                  stroke="#FCD34D"
-                  strokeWidth="2.4"
+                  d="M24 20.5L37.5 24.5V33"
+                  stroke="#df5870"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <path
-                  d="M49 39.5L46.5 47H51.5L49 39.5Z"
-                  fill="#FBBF24"
-                />
+                <circle cx="37.5" cy="34.2" r="2.2" fill="#df5870" />
               </g>
-              {/* ชิ้นที่ 5: ประกายวิบวับเมื่อประกอบเสร็จ */}
-              <path
-                className="edu-cap-part edu-cap-sparkle s1"
-                d="M13 14L14.3 17L17.3 18.3L14.3 19.6L13 22.6L11.7 19.6L8.7 18.3L11.7 17L13 14Z"
-                fill="#FFF7D6"
-              />
-              <path
-                className="edu-cap-part edu-cap-sparkle s2"
-                d="M52 12L53 14.2L55.2 15.2L53 16.2L52 18.4L51 16.2L48.8 15.2L51 14.2L52 12Z"
-                fill="#FFF7D6"
-              />
             </svg>
           </div>
           <div className="edu-info">
-            <h3>{educationInfo.university}</h3>
-            <p className="edu-major">
-              <i
-                className="fa-solid fa-microchip"
-                style={{ color: 'var(--dusty)', marginRight: '6px' }}
-              />
-              {educationInfo.major}
-            </p>
-            <p className="edu-period">
-              <i
-                className="fa-regular fa-calendar"
-                style={{ color: 'var(--text-light)', marginRight: '6px' }}
-              />
-              {educationInfo.period}
-            </p>
-            <span className="edu-badge">
-              <i
-                className="fa-solid fa-star"
-                style={{ color: 'var(--mauve)' }}
-              />
-              {educationInfo.gpa}
-            </span>
+            <div className="edu-header-row">
+              <h3>{educationInfo.university}</h3>
+              <span className="edu-period">{educationInfo.period}</span>
+            </div>
+            <p className="edu-major">{educationInfo.major}</p>
+            <div className="edu-meta-row">
+              <span className="edu-badge">{educationInfo.gpa}</span>
+            </div>
           </div>
         </div>
       </div>

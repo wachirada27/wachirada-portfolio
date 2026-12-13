@@ -9,7 +9,13 @@ const navItems = [
   { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+const OCEAN_THEMES = {
+  day: { icon: 'fa-solid fa-sun', label: 'Day' },
+  sunset: { icon: 'fa-solid fa-cloud-sun', label: 'Sunset' },
+  moonlight: { icon: 'fa-solid fa-moon', label: 'Moon' },
+};
+
+export default function Navbar({ oceanTheme = 'day', onCycleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('hero');
@@ -46,9 +52,7 @@ export default function Navbar() {
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container nav-inner">
-        <div className="nav-logo">
-          W<span>.</span>
-        </div>
+        <div className="nav-logo">WASHI</div>
 
         <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
           {navItems.map((item) => (
@@ -64,16 +68,29 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <button
-          type="button"
-          className={`nav-hamburger${menuOpen ? ' open' : ''}`}
-          aria-label="Menu"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="nav-actions">
+          <button
+            type="button"
+            className={`ocean-theme-btn theme-${oceanTheme}`}
+            onClick={onCycleTheme}
+            title="เปลี่ยนบรรยากาศทะเล (Day / Sunset / Moonlight)"
+            aria-label="Toggle ocean atmosphere"
+          >
+            <i className={OCEAN_THEMES[oceanTheme]?.icon || 'fa-solid fa-sun'} />
+            <span>{OCEAN_THEMES[oceanTheme]?.label || 'Day'}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`nav-hamburger${menuOpen ? ' open' : ''}`}
+            aria-label="Menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </nav>
   );

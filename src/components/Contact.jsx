@@ -2,6 +2,14 @@ import React from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Contact() {
+  const handleCardMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    e.currentTarget.style.setProperty('--mx', `${x}%`);
+    e.currentTarget.style.setProperty('--my', `${y}%`);
+  };
+
   return (
     <section id="contact">
       <div className="container">
@@ -12,10 +20,11 @@ export default function Contact() {
         </div>
 
         <div className="contact-wrapper">
-          <div className="contact-links" data-aos="fade-left">
+          <div className="contact-links" data-aos="fade-up">
             <a
               href={`mailto:${personalInfo.email}`}
               className="contact-link-card"
+              onMouseMove={handleCardMove}
             >
               <div className="contact-link-icon">
                 <i
@@ -37,6 +46,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               className="contact-link-card"
+              onMouseMove={handleCardMove}
             >
               <div className="contact-link-icon">
                 <i
@@ -58,6 +68,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               className="contact-link-card"
+              onMouseMove={handleCardMove}
             >
               <div className="contact-link-icon">
                 <i
@@ -79,6 +90,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               className="contact-link-card"
+              onMouseMove={handleCardMove}
             >
               <div className="contact-link-icon">
                 <i

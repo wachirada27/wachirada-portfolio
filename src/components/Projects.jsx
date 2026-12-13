@@ -1,6 +1,39 @@
-import React from 'react';
-import { FolderKanban, IceCreamCone, MapPin, ShoppingBag, Truck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FolderKanban,
+  IceCreamCone,
+  Images,
+  MapPin,
+  ShoppingBag,
+  Truck,
+  X,
+} from 'lucide-react';
 import { projects } from '../data/portfolioData';
+
+const BOOK_BUBBLES = [
+  { id: 1, size: 28, x: -16, dur: 2.6, delay: 0, track: 'A' },
+  { id: 2, size: 16, x: 18, dur: 2.1, delay: 0.18, track: 'B' },
+  { id: 3, size: 22, x: -4, dur: 2.8, delay: 0.36, track: 'C' },
+  { id: 4, size: 12, x: 26, dur: 1.9, delay: 0.52, track: 'D' },
+  { id: 5, size: 32, x: -24, dur: 3.1, delay: 0.7, track: 'B' },
+  { id: 6, size: 14, x: 8, dur: 2.0, delay: 0.88, track: 'A' },
+  { id: 7, size: 24, x: 20, dur: 2.7, delay: 1.04, track: 'C' },
+  { id: 8, size: 18, x: -12, dur: 2.3, delay: 1.22, track: 'D' },
+  { id: 9, size: 10, x: 4, dur: 1.8, delay: 1.38, track: 'B' },
+  { id: 10, size: 26, x: -28, dur: 2.9, delay: 1.56, track: 'A' },
+  { id: 11, size: 15, x: 14, dur: 2.2, delay: 1.72, track: 'C' },
+  { id: 12, size: 20, x: -6, dur: 2.5, delay: 1.9, track: 'D' },
+  { id: 13, size: 30, x: 22, dur: 3.0, delay: 2.06, track: 'A' },
+  { id: 14, size: 13, x: -20, dur: 1.95, delay: 2.24, track: 'B' },
+  { id: 15, size: 23, x: 10, dur: 2.65, delay: 2.4, track: 'C' },
+  { id: 16, size: 11, x: -8, dur: 1.85, delay: 2.58, track: 'D' },
+  { id: 17, size: 27, x: 2, dur: 2.85, delay: 2.74, track: 'A' },
+  { id: 18, size: 17, x: -22, dur: 2.25, delay: 2.92, track: 'C' },
+];
 
 const iconMap = {
   Truck,
@@ -9,7 +42,220 @@ const iconMap = {
   IceCreamCone,
 };
 
+function ThesisBookCard({
+  pdfUrl,
+  bookTilt,
+  onMouseMove,
+  onMouseLeave,
+  onHoverChange,
+}) {
+  return (
+    <a
+      href={pdfUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="thesis-book-link"
+      onMouseEnter={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        onHoverChange?.(true, {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height * 0.38,
+        });
+      }}
+      onMouseMove={onMouseMove}
+      onMouseLeave={() => {
+        onHoverChange?.(false);
+        onMouseLeave?.();
+      }}
+      style={{
+        '--tilt-x': `${bookTilt.x}deg`,
+        '--tilt-y': `${bookTilt.y}deg`,
+      }}
+    >
+      <div className="thesis-book" aria-hidden="true">
+        <div className="thesis-magic-ring outer" />
+        <div className="thesis-magic-ring inner" />
+        <div className="thesis-smoke">
+          <span className="smoke-wisp sw-1" />
+          <span className="smoke-wisp sw-2" />
+          <span className="smoke-wisp sw-3" />
+          <span className="smoke-wisp sw-4" />
+          <span className="smoke-wisp sw-5" />
+        </div>
+        <div className="thesis-magic-dust">
+          <span className="dust d1" />
+          <span className="dust d2" />
+          <span className="dust d3" />
+          <span className="dust d4" />
+          <span className="dust d5" />
+          <span className="dust d6" />
+          <span className="dust d7" />
+          <span className="dust d8" />
+        </div>
+        <div className="thesis-floating-sheets" aria-hidden="true">
+          <span className="floating-sheet fs-1">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="floating-sheet fs-2">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="floating-sheet fs-3">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="floating-sheet fs-4">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+        <div className="thesis-book-ribbon" />
+        <div className="thesis-book-pages" />
+        <div className="thesis-book-inner-page">
+          <div className="thesis-inner-glow" />
+          <span className="thesis-bp-tag">OPEN PDF</span>
+          <pre className="tp-code-text inner">{`// system.js\ninitGPS();\nstartCam();`}</pre>
+        </div>
+
+        {/* หน้า 1: ตัวอักษรโค้ด */}
+        <div className="thesis-turning-page tp-1">
+          <span className="tp-page-label">01 · tracker.js</span>
+          <pre className="tp-code-text">{`const track = () => {\n  gps.watch(pos);\n  if (hrs > 8) {\n    alert("REST");\n  }\n};`}</pre>
+        </div>
+
+        {/* หน้า 2: แมพแผนที่ GPS */}
+        <div className="thesis-turning-page tp-2 tp-map-page">
+          <span className="tp-page-label">02 · GPS MAP</span>
+          <svg
+            className="tp-map-svg"
+            viewBox="0 0 76 72"
+            fill="none"
+            aria-hidden="true"
+          >
+            {/* ถนนบนแผนที่ */}
+            <path d="M 4 18 L 72 18 M 4 46 L 72 46 M 24 4 L 24 68 M 54 4 L 54 68" stroke="rgba(125,211,252,0.22)" strokeWidth="2.5" />
+            {/* เส้นทาง GPS */}
+            <path
+              d="M 12 58 C 18 42, 32 46, 38 32 C 44 18, 56 26, 62 14"
+              stroke="#38bdf8"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeDasharray="3 2"
+            />
+            {/* จุดเริ่มต้น */}
+            <circle cx="12" cy="58" r="3" fill="#6ee7b7" />
+            {/* หมุด GPS ปลายทาง */}
+            <circle cx="62" cy="14" r="6" fill="rgba(242,124,140,0.32)" />
+            <circle cx="62" cy="14" r="3" fill="#f27c8c" stroke="#ffffff" strokeWidth="1" />
+          </svg>
+          <span className="tp-map-coord">14.98°N · 102.1°E</span>
+        </div>
+
+        {/* หน้า 3: ตัวอักษรโค้ด */}
+        <div className="thesis-turning-page tp-3">
+          <span className="tp-page-label">03 · faceId.js</span>
+          <pre className="tp-code-text">{`async function\nverify(img) {\n  const ok = await\n    faceAPI(img);\n  return ok;\n}`}</pre>
+        </div>
+        <div className="thesis-book-spine">
+          <span className="spine-band top" />
+          <span className="spine-band mid" />
+          <span className="spine-band bot" />
+        </div>
+        <div className="thesis-book-cover">
+          <div className="thesis-book-shine" />
+          <div className="thesis-book-border">
+            <div className="thesis-book-crest">
+              <BookOpen size={16} strokeWidth={2} />
+            </div>
+            <span className="thesis-book-label">ปริญญานิพนธ์</span>
+          </div>
+        </div>
+      </div>
+      <div className="thesis-pedestal-shadow" aria-hidden="true" />
+
+      <div className="thesis-book-meta">
+        <span className="thesis-meta-cta">
+          <BookOpen size={14} />
+          อ่านฉบับเต็ม
+          <ExternalLink size={12} />
+        </span>
+      </div>
+    </a>
+  );
+}
+
 export default function Projects() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [barricadePinned, setBarricadePinned] = useState(false);
+  const [barricadeHovered, setBarricadeHovered] = useState(false);
+  const [galleryModal, setGalleryModal] = useState(null);
+  const [bookTilt, setBookTilt] = useState({ x: 0, y: 0 });
+  const [isBookHovered, setIsBookHovered] = useState(false);
+  const [smokeOrigin, setSmokeOrigin] = useState({ x: 0, y: 0 });
+
+  const activeProject = projects[activeIndex] || projects[0];
+  const ActiveIcon = iconMap[activeProject.icon] || FolderKanban;
+  const hasImages = Boolean(activeProject.images?.length);
+  const hasPdf = Boolean(activeProject.pdfUrl);
+  const showBarricade = Boolean(activeProject.status) && (barricadePinned || barricadeHovered);
+
+  const handleBookHoverChange = (hovered, origin) => {
+    setIsBookHovered(hovered);
+    if (origin) setSmokeOrigin(origin);
+  };
+
+  const handleBookMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+    setBookTilt({ x, y });
+  };
+
+  const resetBookTilt = () => {
+    setBookTilt({ x: 0, y: 0 });
+  };
+
+  useEffect(() => {
+    if (!galleryModal) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setGalleryModal(null);
+      } else if (e.key === 'ArrowLeft') {
+        setGalleryModal((prev) =>
+          prev
+            ? {
+                ...prev,
+                index:
+                  (prev.index - 1 + prev.images.length) % prev.images.length,
+              }
+            : null,
+        );
+      } else if (e.key === 'ArrowRight') {
+        setGalleryModal((prev) =>
+          prev
+            ? { ...prev, index: (prev.index + 1) % prev.images.length }
+            : null,
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [galleryModal]);
+
+  const openGallery = (project, startIndex = 0) => {
+    if (!project.images?.length) return;
+    setGalleryModal({
+      title: project.title,
+      images: project.images,
+      index: startIndex,
+    });
+  };
+
   return (
     <section id="projects">
       <div className="container">
@@ -19,41 +265,516 @@ export default function Projects() {
           <div className="section-divider" />
         </div>
 
-        <div className="projects-grid">
-          {projects.map((project) => {
-            const IconComponent = iconMap[project.icon] || FolderKanban;
-            return (
-              <div
-                key={project.number}
-                className="project-card"
-                data-aos="fade-up"
-                data-aos-delay={project.delay}
-              >
-                <span className="project-number">{project.number}</span>
-                <div className="project-icon">
-                  <IconComponent size={22} strokeWidth={2.2} />
+        <div className="projects-split" data-aos="fade-up">
+          {/* Left: Project Selector List */}
+          <div className="projects-split-nav" role="tablist" aria-label="รายการผลงานโปรเจกต์">
+            {projects.map((project, idx) => {
+              const IconComponent = iconMap[project.icon] || FolderKanban;
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={project.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`project-nav-item${isSelected ? ' is-active' : ''}`}
+                  onClick={() => setActiveIndex(idx)}
+                >
+                  <div className="project-nav-icon">
+                    <IconComponent size={18} strokeWidth={2.2} />
+                  </div>
+                  <div className="project-nav-text">
+                    <span className="project-nav-meta">
+                      <span>{project.number}</span>
+                      <span>·</span>
+                      <span>{project.period}</span>
+                    </span>
+                    <strong className="project-nav-title">{project.title}</strong>
+                    {project.status && (
+                      <span className="project-nav-status">
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
+                  <ChevronRight size={16} className="project-nav-arrow" />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Active Project Glass Stage */}
+          <div
+            key={activeProject.number}
+            className={`projects-split-stage${showBarricade ? ' is-shutter-down' : ''}`}
+            onMouseEnter={
+              activeProject.status ? () => setBarricadeHovered(true) : undefined
+            }
+            onMouseLeave={
+              activeProject.status
+                ? () => setBarricadeHovered(false)
+                : undefined
+            }
+            onClick={
+              activeProject.status
+                ? () => setBarricadePinned((prev) => !prev)
+                : undefined
+            }
+          >
+            {activeProject.status && (
+              <>
+                <div className="dev-x-tape-layer" aria-hidden="true">
+                  <div className="dev-x-tape tape-a">
+                    <div className="dev-x-tape-text">
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                    </div>
+                  </div>
+                  <div className="dev-x-tape tape-b">
+                    <div className="dev-x-tape-text">
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                      <i className="tape-sep" />
+                      <span>กำลังอยู่ในช่วงพัฒนา</span>
+                    </div>
+                  </div>
                 </div>
-                <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <div className="project-tags">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="project-tag">
-                    {tag}
+
+                <div
+                  className="dev-scene-overlay"
+                  aria-hidden={!showBarricade}
+                >
+                <svg
+                  className="dev-scene-svg"
+                  viewBox="0 0 640 340"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="xMidYMax slice"
+                >
+                  <defs>
+                    <linearGradient id="siteSky" x1="0" y1="0" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#d8f2ff" />
+                      <stop offset="68%" stopColor="#eef9ff" />
+                      <stop offset="100%" stopColor="#e2edf5" />
+                    </linearGradient>
+                    <pattern id="barricadeStripe" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="9" height="18" fill="#fbbf24" />
+                      <rect x="9" width="9" height="18" fill="#1e293b" />
+                    </pattern>
+                    <pattern id="redWhiteStripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="8" height="16" fill="#ef4444" />
+                      <rect x="8" width="8" height="16" fill="#ffffff" />
+                    </pattern>
+                  </defs>
+
+                  {/* Sky */}
+                  <rect width="640" height="340" fill="url(#siteSky)" />
+
+                  {/* Drifting Clouds */}
+                  <g className="scene-cloud sc-1" opacity="0.92">
+                    <path d="M 48 64 C 48 52, 62 46, 74 50 C 80 38, 102 38, 108 50 C 120 48, 130 56, 128 66 Z" fill="#ffffff" />
+                  </g>
+                  <g className="scene-cloud sc-2" opacity="0.88">
+                    <path d="M 380 48 C 380 38, 394 33, 404 37 C 412 26, 434 27, 439 39 C 450 38, 458 45, 456 54 Z" fill="#ffffff" />
+                  </g>
+
+                  {/* Soft Background City Buildings */}
+                  <g opacity="0.45">
+                    <rect x="26" y="138" width="58" height="132" rx="4" fill="#b8d9ec" />
+                    <rect x="92" y="168" width="48" height="102" rx="4" fill="#c7e2f2" />
+                    <rect x="468" y="128" width="62" height="142" rx="4" fill="#b8d9ec" />
+                    <rect x="540" y="156" width="56" height="114" rx="4" fill="#c7e2f2" />
+                  </g>
+
+                  {/* Tower Crane (Right Side) */}
+                  <g className="scene-crane">
+                    {/* Vertical Mast */}
+                    <rect x="520" y="48" width="14" height="222" fill="#f59e0b" />
+                    <path d="M 520 60 L 534 74 M 534 60 L 520 74 M 520 88 L 534 102 M 534 88 L 520 102 M 520 116 L 534 130 M 534 116 L 520 130 M 520 144 L 534 158 M 534 144 L 520 158 M 520 172 L 534 186 M 534 172 L 520 186 M 520 200 L 534 214 M 534 200 L 520 214" stroke="#b45309" strokeWidth="1.6" />
+                    {/* Top Peak & Cables */}
+                    <polygon points="527,26 518,48 536,48" fill="#d97706" />
+                    <line x1="527" y1="28" x2="352" y2="54" stroke="#64748b" strokeWidth="1.5" />
+                    <line x1="527" y1="28" x2="594" y2="54" stroke="#64748b" strokeWidth="1.5" />
+                    {/* Horizontal Jib */}
+                    <rect x="342" y="50" width="258" height="10" rx="2" fill="#fbbf24" />
+                    <rect x="572" y="48" width="24" height="16" rx="2" fill="#334155" />
+                    {/* Cabin */}
+                    <rect x="506" y="60" width="18" height="18" rx="3" fill="#1e293b" />
+                    <rect x="509" y="63" width="10" height="9" rx="1.5" fill="#7dd3fc" />
+
+                    {/* Swaying Trolley & Hanging Beam */}
+                    <g className="scene-crane-hook">
+                      <rect x="394" y="60" width="16" height="7" rx="2" fill="#334155" />
+                      <line x1="402" y1="67" x2="402" y2="112" stroke="#475569" strokeWidth="1.8" />
+                      <path d="M 402 112 C 402 118, 408 119, 408 114" stroke="#334155" strokeWidth="2.2" strokeLinecap="round" />
+                      <line x1="402" y1="116" x2="376" y2="132" stroke="#64748b" strokeWidth="1.4" />
+                      <line x1="402" y1="116" x2="428" y2="132" stroke="#64748b" strokeWidth="1.4" />
+                      <rect x="366" y="131" width="72" height="9" rx="3" fill="#64748b" />
+                      <rect x="368" y="133" width="68" height="3" rx="1.5" fill="#94a3b8" />
+                    </g>
+                  </g>
+
+                  {/* Ground & Road */}
+                  <rect x="0" y="266" width="640" height="74" fill="#cbd5e1" />
+                  <rect x="0" y="266" width="640" height="8" fill="#94a3b8" />
+                  <rect x="0" y="294" width="640" height="46" fill="#475569" />
+                  {/* Crosswalk stripes */}
+                  <rect x="252" y="302" width="136" height="7" rx="2" fill="#f8fafc" opacity="0.88" />
+                  <rect x="242" y="316" width="156" height="8" rx="2" fill="#f8fafc" opacity="0.88" />
+
+                  {/* Cute Cartoon Builder Holding STOP / 404 Sign (Left) */}
+                  <g className="scene-builder" transform="translate(88, 162)">
+                    {/* Shadow */}
+                    <ellipse cx="44" cy="126" rx="30" ry="6" fill="rgba(15, 23, 42, 0.22)" />
+                    {/* Shoes */}
+                    <rect x="26" y="114" width="16" height="10" rx="5" fill="#92400e" />
+                    <rect x="46" y="114" width="16" height="10" rx="5" fill="#92400e" />
+                    {/* Legs / Overalls */}
+                    <rect x="28" y="84" width="13" height="32" rx="4" fill="#0f766e" />
+                    <rect x="47" y="84" width="13" height="32" rx="4" fill="#0f766e" />
+                    {/* Torso & Shirt */}
+                    <rect x="24" y="54" width="40" height="38" rx="10" fill="#fde047" />
+                    <rect x="28" y="60" width="32" height="32" rx="6" fill="#0d9488" />
+                    <rect x="33" y="54" width="5" height="14" fill="#0d9488" />
+                    <rect x="50" y="54" width="5" height="14" fill="#0d9488" />
+                    {/* Left Arm */}
+                    <path d="M 24 64 C 14 70, 14 84, 20 92" stroke="#fde047" strokeWidth="9" strokeLinecap="round" />
+                    <circle cx="21" cy="94" r="5" fill="#fed7aa" />
+                    {/* Head */}
+                    <circle cx="44" cy="36" r="18" fill="#fed7aa" />
+                    {/* Eyes & Smile */}
+                    <circle cx="38" cy="36" r="2.3" fill="#1e293b" />
+                    <circle cx="50" cy="36" r="2.3" fill="#1e293b" />
+                    <path d="M 39 44 Q 44 48 49 44" stroke="#9a3412" strokeWidth="2" strokeLinecap="round" fill="none" />
+                    {/* Yellow Hard Hat */}
+                    <path d="M 24 31 C 24 16, 64 16, 64 31 Z" fill="#fbbf24" />
+                    <rect x="20" y="29" width="48" height="5" rx="2.5" fill="#f59e0b" />
+                    <rect x="40" y="17" width="8" height="12" rx="3" fill="#fef08a" />
+
+                    {/* Waving Arm + Octagon STOP 404 Sign */}
+                    <g className="scene-builder-sign">
+                      <path d="M 64 64 C 76 62, 82 54, 88 46" stroke="#fde047" strokeWidth="9" strokeLinecap="round" />
+                      <circle cx="89" cy="44" r="5" fill="#fed7aa" />
+                      <line x1="90" y1="14" x2="90" y2="80" stroke="#94a3b8" strokeWidth="3.2" strokeLinecap="round" />
+                      <polygon
+                        points="78,-14 102,-14 116,0 116,24 102,38 78,38 64,24 64,0"
+                        fill="#ef4444"
+                        stroke="#ffffff"
+                        strokeWidth="2.8"
+                      />
+                      <text
+                        x="90"
+                        y="17"
+                        textAnchor="middle"
+                        fill="#ffffff"
+                        fontSize="14"
+                        fontWeight="800"
+                        fontFamily="Poppins, sans-serif"
+                      >
+                        STOP
+                      </text>
+                    </g>
+                  </g>
+
+                  {/* Center-Right Yellow/Black Barricade with Flashing Red Lights */}
+                  <g transform="translate(344, 198)">
+                    {/* Legs */}
+                    <rect x="18" y="42" width="10" height="54" rx="2" fill="#64748b" />
+                    <rect x="122" y="42" width="10" height="54" rx="2" fill="#64748b" />
+                    {/* Flashing Beacons on top */}
+                    <rect x="16" y="14" width="14" height="7" rx="2" fill="#475569" />
+                    <path d="M 18 14 C 18 4, 28 4, 28 14 Z" fill="#ef4444" className="scene-beacon-light" />
+                    <rect x="120" y="14" width="14" height="7" rx="2" fill="#475569" />
+                    <path d="M 122 14 C 122 4, 132 4, 132 14 Z" fill="#ef4444" className="scene-beacon-light delay" />
+                    {/* Two Striped Planks */}
+                    <rect x="4" y="22" width="142" height="22" rx="4" fill="url(#barricadeStripe)" stroke="#1e293b" strokeWidth="1.5" />
+                    <rect x="4" y="52" width="142" height="22" rx="4" fill="url(#barricadeStripe)" stroke="#1e293b" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Red-White Mini Barrier (Far Left) */}
+                  <g transform="translate(18, 224)">
+                    <rect x="10" y="34" width="5" height="32" fill="#64748b" />
+                    <rect x="52" y="34" width="5" height="32" fill="#64748b" />
+                    <rect x="4" y="14" width="60" height="24" rx="4" fill="url(#redWhiteStripe)" stroke="#dc2626" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Traffic Cones */}
+                  <g transform="translate(226, 246)">
+                    <ellipse cx="18" cy="44" rx="20" ry="4" fill="rgba(15, 23, 42, 0.22)" />
+                    <rect x="2" y="38" width="32" height="6" rx="2" fill="#ea580c" />
+                    <polygon points="18,4 6,38 30,38" fill="#f97316" />
+                    <polygon points="14,16 22,16 24,23 12,23" fill="#ffffff" />
+                    <polygon points="10,28 26,28 28,33 8,33" fill="#ffffff" />
+                  </g>
+
+                  <g transform="translate(508, 246)">
+                    <ellipse cx="18" cy="44" rx="20" ry="4" fill="rgba(15, 23, 42, 0.22)" />
+                    <rect x="2" y="38" width="32" height="6" rx="2" fill="#ea580c" />
+                    <polygon points="18,4 6,38 30,38" fill="#f97316" />
+                    <polygon points="14,16 22,16 24,23 12,23" fill="#ffffff" />
+                    <polygon points="10,28 26,28 28,33 8,33" fill="#ffffff" />
+                  </g>
+
+                  {/* Red Triangle Construction Warning Sign (Far Right) */}
+                  <g transform="translate(562, 188)">
+                    <rect x="24" y="54" width="5" height="50" fill="#475569" />
+                    <rect x="12" y="100" width="29" height="6" rx="2" fill="#334155" />
+                    <polygon points="26,6 2,54 50,54" fill="#ffffff" stroke="#ef4444" strokeWidth="4.5" strokeLinejoin="round" />
+                    <text x="26" y="45" textAnchor="middle" fill="#1e293b" fontSize="22" fontWeight="800">!</text>
+                  </g>
+                </svg>
+
+                <div className="dev-scene-banner">
+                  <span className="dev-scene-code">404</span>
+                  <div className="dev-scene-text">
+                    <strong>กำลังพัฒนา 404</strong>
+                    <span>UNDER CONSTRUCTION</span>
+                  </div>
+                </div>
+              </div>
+              </>
+            )}
+
+            <div className="project-stage-header">
+              <div className="project-stage-brand">
+                <div className="project-icon">
+                  <ActiveIcon size={22} strokeWidth={2.2} />
+                </div>
+                <span className="project-stage-num">{activeProject.number}</span>
+              </div>
+
+              <div className="project-stage-controls">
+                <button
+                  type="button"
+                  className="project-stage-nav-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setBarricadePinned(false);
+                    setBarricadeHovered(false);
+                    setActiveIndex(
+                      (prev) => (prev - 1 + projects.length) % projects.length,
+                    );
+                  }}
+                  aria-label="โปรเจกต์ก่อนหน้า"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="project-stage-nav-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setBarricadePinned(false);
+                    setBarricadeHovered(false);
+                    setActiveIndex((prev) => (prev + 1) % projects.length);
+                  }}
+                  aria-label="โปรเจกต์ถัดไป"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className={`project-stage-body${hasPdf ? ' has-book' : ''}`}>
+              <div className="project-stage-info">
+                <h3 className="project-stage-title">{activeProject.title}</h3>
+                <p className="project-stage-desc">{activeProject.description}</p>
+
+                <div className="project-tags">
+                  {activeProject.tags.map((tag) => (
+                    <span key={tag} className="project-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-stage-footer">
+                  <div className="project-period" style={{ marginTop: 0 }}>
+                    <i
+                      className="fa-regular fa-calendar"
+                      style={{ marginRight: '6px' }}
+                    />
+                    {activeProject.period}
+                  </div>
+
+                  {hasImages && (
+                    <button
+                      type="button"
+                      className="project-action-btn"
+                      onClick={() => openGallery(activeProject, 0)}
+                    >
+                      <Images size={15} />
+                      <span>รูปหน้าเว็บ ({activeProject.images.length})</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {hasPdf && (
+                <div className="project-stage-book">
+                  <ThesisBookCard
+                    pdfUrl={activeProject.pdfUrl}
+                    bookTilt={bookTilt}
+                    onMouseMove={handleBookMouseMove}
+                    onMouseLeave={resetBookTilt}
+                    onHoverChange={handleBookHoverChange}
+                  />
+                </div>
+              )}
+            </div>
+
+            {hasImages && (
+              <div className="project-stage-gallery">
+                <button
+                  type="button"
+                  className="project-stage-cover"
+                  onClick={() => openGallery(activeProject, 0)}
+                  aria-label={`ดูรูป ${activeProject.title}`}
+                >
+                  <img
+                    src={activeProject.images[0]}
+                    alt={`${activeProject.title} 1`}
+                    loading="lazy"
+                  />
+                  <span className="project-stage-cover-badge">
+                    <Images size={14} />
+                    <span>{activeProject.images.length} รูป</span>
                   </span>
-                ))}
+                </button>
+
+                {activeProject.images.length > 1 && (
+                  <div className="project-stage-thumbs">
+                    {activeProject.images.slice(1, 4).map((src, idx) => (
+                      <button
+                        key={src}
+                        type="button"
+                        className="project-stage-thumb"
+                        onClick={() => openGallery(activeProject, idx + 1)}
+                        aria-label={`ดูรูป ${activeProject.title} รูปที่ ${idx + 2}`}
+                      >
+                        <img
+                          src={src}
+                          alt={`${activeProject.title} ${idx + 2}`}
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                    {activeProject.images.length > 4 && (
+                      <button
+                        type="button"
+                        className="project-stage-thumb-more"
+                        onClick={() => openGallery(activeProject, 4)}
+                      >
+                        +{activeProject.images.length - 4}
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
-              <div className="project-period">
-                <i
-                  className="fa-regular fa-calendar"
-                  style={{ marginRight: '4px' }}
-                />
-                {project.period}
-              </div>
-              </div>
-            );
-          })}
+            )}
+          </div>
         </div>
       </div>
+
+      <div
+        className={`global-book-smoke${isBookHovered ? ' is-active' : ''}`}
+        aria-hidden="true"
+        style={{
+          '--origin-x': `${smokeOrigin.x}px`,
+          '--origin-y': `${smokeOrigin.y}px`,
+        }}
+      >
+        {BOOK_BUBBLES.map((b) => (
+          <span
+            key={b.id}
+            className={`book-bubble track-${b.track}`}
+            style={{
+              '--b-size': `${b.size}px`,
+              '--b-x': `${b.x}px`,
+              '--b-dur': `${b.dur}s`,
+              '--b-delay': `${b.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {galleryModal && (
+        <div
+          className="project-modal-backdrop"
+          onClick={() => setGalleryModal(null)}
+        >
+          <div
+            className="project-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="project-modal-header">
+              <div>
+                <strong>{galleryModal.title}</strong>
+                <span>
+                  รูปที่ {galleryModal.index + 1} / {galleryModal.images.length}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="project-modal-close"
+                onClick={() => setGalleryModal(null)}
+                aria-label="ปิดหน้าต่าง"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="project-modal-body">
+              {galleryModal.images.length > 1 && (
+                <button
+                  type="button"
+                  className="project-modal-nav prev"
+                  onClick={() =>
+                    setGalleryModal((prev) => ({
+                      ...prev,
+                      index:
+                        (prev.index - 1 + prev.images.length) %
+                        prev.images.length,
+                    }))
+                  }
+                  aria-label="รูปก่อนหน้า"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+              )}
+
+              <img
+                src={galleryModal.images[galleryModal.index]}
+                alt={`${galleryModal.title} ${galleryModal.index + 1}`}
+                className="project-modal-img"
+              />
+
+              {galleryModal.images.length > 1 && (
+                <button
+                  type="button"
+                  className="project-modal-nav next"
+                  onClick={() =>
+                    setGalleryModal((prev) => ({
+                      ...prev,
+                      index: (prev.index + 1) % prev.images.length,
+                    }))
+                  }
+                  aria-label="รูปถัดไป"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

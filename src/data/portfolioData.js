@@ -74,6 +74,10 @@ export const skillGroups = [
 
 
 export const projects = [
+  // ตัวอย่างการเพิ่มไฟล์เล่ม PDF และรูปหน้าเว็บ:
+  // pdfUrl: '/projects/report-01.pdf',
+  // pdfLabel: 'อ่านเล่มโปรเจกต์ (PDF)', // ไม่ใส่ก็ได้ จะขึ้นว่า "ไฟล์เล่ม PDF"
+  // images: ['/projects/truck-1.png', '/projects/truck-2.png'],
   {
     number: '01',
     icon: 'Truck',
@@ -83,6 +87,10 @@ export const projects = [
     tags: ['React.js', 'Node.js', 'GPS Tracking', 'Face Detection', 'Database'],
     period: 'กรกฎาคม 2026 – ตุลาคม 2026',
     delay: 0,
+    pdfUrl: encodeURI(
+      '/projects/ปริญญานิพนธ์ ระบบติดตามระยะเวลาการปฎิบัติงานของพนักงานขับรถบรรทุก.pdf',
+    ),
+    pdfLabel: 'อ่านเล่มปริญญานิพนธ์ (PDF)',
   },
   {
     number: '02',
@@ -92,6 +100,7 @@ export const projects = [
       'โครงงานพัฒนาระบบติดตามตำแหน่งผ่านโทรศัพท์มือถือ โดยใช้เทคโนโลยี GPS ในการระบุตำแหน่งและติดตามการเคลื่อนที่แบบเรียลไทม์ พร้อมพัฒนาแอปพลิเคชันเพื่อบันทึกและแสดงข้อมูลตำแหน่ง โดยประยุกต์ใช้ความรู้ด้านการพัฒนาซอฟต์แวร์ระหว่างการปฏิบัติงานสหกิจศึกษา',
     tags: ['Flutter', 'Dart', 'GPS Tracking', 'Geolocation', 'Mobile Application', 'Real-Time Tracking'],
     period: 'พฤศจิกายน 2026 – กุมภาพันธ์ 2027',
+    status: 'กำลังอยู่ในช่วงพัฒนา',
     delay: 150,
   },
   {
