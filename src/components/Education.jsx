@@ -2,50 +2,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { educationInfo } from '../data/portfolioData';
 
 export default function Education() {
-  const cardRef = useRef(null);
-  const [isAssembled, setIsAssembled] = useState(false);
+  const [flingState, setFlingState] = useState(null);
+  const flingTimerRef = useRef(null);
 
   useEffect(() => {
-    const target = cardRef.current;
-    if (!target) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsAssembled(true);
-        } else {
-          setIsAssembled(false);
-        }
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(target);
-    return () => observer.disconnect();
+    return () => {
+      if (flingTimerRef.current) clearTimeout(flingTimerRef.current);
+    };
   }, []);
 
-  const handleCardMove = (e) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = x / rect.width - 0.5;
-    const py = y / rect.height - 0.5;
-    const rotX = (-py * 10).toFixed(2);
-    const rotY = (px * 10).toFixed(2);
+  const triggerCapFling = () => {
+    if (flingState) return;
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    const dx = dir * (190 + Math.round(Math.random() * 110));
+    const dy = -(170 + Math.round(Math.random() * 80));
+    const rot = dir * (520 + Math.round(Math.random() * 220));
+    setFlingState({ dx, dy, rot });
 
-    card.style.setProperty('--mx', `${x.toFixed(1)}px`);
-    card.style.setProperty('--my', `${y.toFixed(1)}px`);
-    card.style.transition =
-      'transform 0.12s ease-out, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease';
-    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-  };
-
-  const handleCardLeave = (e) => {
-    const card = e.currentTarget;
-    card.style.transition =
-      'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease';
-    card.style.transform = '';
+    flingTimerRef.current = setTimeout(() => {
+      setFlingState(null);
+      flingTimerRef.current = null;
+    }, 1050);
   };
 
   return (
@@ -57,14 +34,23 @@ export default function Education() {
           <div className="section-divider" />
         </div>
 
-        <div
-          ref={cardRef}
-          className={`edu-card${isAssembled ? ' is-assembled' : ''}`}
-          data-aos="zoom-in"
-          onMouseMove={handleCardMove}
-          onMouseLeave={handleCardLeave}
-        >
-          <div className="edu-icon" aria-hidden="true">
+        <div className="edu-card is-assembled" data-aos="zoom-in">
+          <button
+            type="button"
+            className={`edu-icon${flingState ? ' is-flung' : ''}`}
+            style={
+              flingState
+                ? {
+                    '--fling-x': `${flingState.dx}px`,
+                    '--fling-y': `${flingState.dy}px`,
+                    '--fling-rot': `${flingState.rot}deg`,
+                  }
+                : undefined
+            }
+            onMouseEnter={triggerCapFling}
+            onClick={triggerCapFling}
+            aria-label="หมวกรับปริญญา"
+          >
             <svg
               className="edu-cap-svg"
               viewBox="0 0 48 48"
@@ -106,7 +92,7 @@ export default function Education() {
                 <circle cx="37.5" cy="34.2" r="2.2" fill="#df5870" />
               </g>
             </svg>
-          </div>
+          </button>
           <div className="edu-info">
             <div className="edu-header-row">
               <h3>{educationInfo.university}</h3>

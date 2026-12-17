@@ -72,110 +72,106 @@ function ThesisBookCard({
         '--tilt-y': `${bookTilt.y}deg`,
       }}
     >
-      <div className="thesis-book" aria-hidden="true">
-        <div className="thesis-magic-ring outer" />
-        <div className="thesis-magic-ring inner" />
-        <div className="thesis-smoke">
-          <span className="smoke-wisp sw-1" />
-          <span className="smoke-wisp sw-2" />
-          <span className="smoke-wisp sw-3" />
-          <span className="smoke-wisp sw-4" />
-          <span className="smoke-wisp sw-5" />
-        </div>
-        <div className="thesis-magic-dust">
-          <span className="dust d1" />
-          <span className="dust d2" />
-          <span className="dust d3" />
-          <span className="dust d4" />
-          <span className="dust d5" />
-          <span className="dust d6" />
-          <span className="dust d7" />
-          <span className="dust d8" />
-        </div>
-        <div className="thesis-floating-sheets" aria-hidden="true">
-          <span className="floating-sheet fs-1">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="floating-sheet fs-2">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="floating-sheet fs-3">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="floating-sheet fs-4">
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <div className="thesis-book-ribbon" />
-        <div className="thesis-book-pages" />
-        <div className="thesis-book-inner-page">
-          <div className="thesis-inner-glow" />
-          <span className="thesis-bp-tag">OPEN PDF</span>
-          <pre className="tp-code-text inner">{`// system.js\ninitGPS();\nstartCam();`}</pre>
-        </div>
-
-        {/* หน้า 1: ตัวอักษรโค้ด */}
-        <div className="thesis-turning-page tp-1">
-          <span className="tp-page-label">01 · tracker.js</span>
-          <pre className="tp-code-text">{`const track = () => {\n  gps.watch(pos);\n  if (hrs > 8) {\n    alert("REST");\n  }\n};`}</pre>
-        </div>
-
-        {/* หน้า 2: แมพแผนที่ GPS */}
-        <div className="thesis-turning-page tp-2 tp-map-page">
-          <span className="tp-page-label">02 · GPS MAP</span>
-          <svg
-            className="tp-map-svg"
-            viewBox="0 0 76 72"
-            fill="none"
-            aria-hidden="true"
-          >
-            {/* ถนนบนแผนที่ */}
-            <path d="M 4 18 L 72 18 M 4 46 L 72 46 M 24 4 L 24 68 M 54 4 L 54 68" stroke="rgba(125,211,252,0.22)" strokeWidth="2.5" />
-            {/* เส้นทาง GPS */}
-            <path
-              d="M 12 58 C 18 42, 32 46, 38 32 C 44 18, 56 26, 62 14"
-              stroke="#38bdf8"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeDasharray="3 2"
-            />
-            {/* จุดเริ่มต้น */}
-            <circle cx="12" cy="58" r="3" fill="#6ee7b7" />
-            {/* หมุด GPS ปลายทาง */}
-            <circle cx="62" cy="14" r="6" fill="rgba(242,124,140,0.32)" />
-            <circle cx="62" cy="14" r="3" fill="#f27c8c" stroke="#ffffff" strokeWidth="1" />
-          </svg>
-          <span className="tp-map-coord">14.98°N · 102.1°E</span>
-        </div>
-
-        {/* หน้า 3: ตัวอักษรโค้ด */}
-        <div className="thesis-turning-page tp-3">
-          <span className="tp-page-label">03 · faceId.js</span>
-          <pre className="tp-code-text">{`async function\nverify(img) {\n  const ok = await\n    faceAPI(img);\n  return ok;\n}`}</pre>
-        </div>
-        <div className="thesis-book-spine">
-          <span className="spine-band top" />
-          <span className="spine-band mid" />
-          <span className="spine-band bot" />
-        </div>
-        <div className="thesis-book-cover">
-          <div className="thesis-book-shine" />
-          <div className="thesis-book-border">
-            <div className="thesis-book-crest">
-              <BookOpen size={16} strokeWidth={2} />
+      <div className="thesis-book-stage" aria-hidden="true">
+        {/* Closed 3D Wave Hardcover Book (Idle) */}
+        <div className="thesis-book">
+          <div className="thesis-book-ribbon" />
+          <div className="thesis-book-pages" />
+          <div className="thesis-book-spine">
+            <span className="spine-band top" />
+            <span className="spine-band mid" />
+            <span className="spine-band bot" />
+          </div>
+          <div className="thesis-book-cover">
+            <div className="thesis-book-shine" />
+            <div className="thesis-book-border">
+              <div className="thesis-book-crest">
+                <BookOpen size={16} strokeWidth={2} />
+              </div>
+              <span className="thesis-book-label">ปริญญานิพนธ์</span>
             </div>
-            <span className="thesis-book-label">ปริญญานิพนธ์</span>
           </div>
         </div>
+
+        {/* Realistic 2-Page Flipbook Spread (On Hover) */}
+        <div className="thesis-flipbook">
+          <div className="fb-cover-back" />
+
+          {/* Left Static Base Page */}
+          <div className="fb-page fb-base-left">
+            <span className="fb-head">CHAPTER 01</span>
+            <strong className="fb-title">Truck Driver Monitoring</strong>
+            <div className="fb-lines">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <span className="fb-num">01</span>
+          </div>
+
+          {/* Right Static Base Page */}
+          <div className="fb-page fb-base-right">
+            <span className="fb-head">OPEN PDF</span>
+            <pre className="fb-code">{`// ready\nopenThesis();\nstatus = OK;`}</pre>
+            <div className="fb-badge-mini">PDF</div>
+            <span className="fb-num">06</span>
+          </div>
+
+          {/* Double-Sided Flipping Sheet 2 (under Sheet 1) */}
+          <div className="fb-sheet fb-s2">
+            <div className="fb-face fb-front">
+              <span className="fb-head">03 · faceId.js</span>
+              <pre className="fb-code">{`async function\nverify(img) {\n  return await\n    faceAPI(img);\n}`}</pre>
+              <span className="fb-num">04</span>
+            </div>
+            <div className="fb-face fb-back">
+              <span className="fb-head">03 · ALERT</span>
+              <div className="fb-alert-box">
+                <span className="fb-alert-dot" />
+                <span>DRIVE &gt; 8h</span>
+              </div>
+              <div className="fb-lines">
+                <i />
+                <i />
+                <i />
+              </div>
+              <span className="fb-num">05</span>
+            </div>
+          </div>
+
+          {/* Double-Sided Flipping Sheet 1 (top sheet) */}
+          <div className="fb-sheet fb-s1">
+            <div className="fb-face fb-front">
+              <span className="fb-head">01 · tracker.js</span>
+              <pre className="fb-code">{`const track = () => {\n  gps.watch(pos);\n  if (hrs > 8) {\n    alert("REST");\n  }\n};`}</pre>
+              <span className="fb-num">02</span>
+            </div>
+            <div className="fb-face fb-back">
+              <span className="fb-head">02 · GPS MAP</span>
+              <svg className="fb-map-svg" viewBox="0 0 76 62" fill="none">
+                <path d="M 4 16 L 72 16 M 4 42 L 72 42 M 24 4 L 24 58 M 54 4 L 54 58" stroke="#ffffff" strokeWidth="3" />
+                <path
+                  d="M 12 50 C 18 36, 32 40, 38 28 C 44 16, 56 22, 62 12"
+                  stroke="#0284c7"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeDasharray="3 2"
+                />
+                <circle cx="12" cy="50" r="3" fill="#10b981" stroke="#ffffff" strokeWidth="1" />
+                <circle cx="62" cy="12" r="5.5" fill="rgba(239,68,68,0.22)" />
+                <circle cx="62" cy="12" r="3" fill="#ef4444" stroke="#ffffff" strokeWidth="1.2" />
+              </svg>
+              <span className="fb-coord">14.98°N · 102.1°E</span>
+              <span className="fb-num">03</span>
+            </div>
+          </div>
+
+          {/* Realistic Center Gutter Crease Shadow */}
+          <div className="fb-gutter-shadow" />
+        </div>
       </div>
+
       <div className="thesis-pedestal-shadow" aria-hidden="true" />
 
       <div className="thesis-book-meta">
@@ -286,7 +282,6 @@ export default function Projects() {
                   <div className="project-nav-text">
                     <span className="project-nav-meta">
                       <span>{project.number}</span>
-                      <span>·</span>
                       <span>{project.period}</span>
                     </span>
                     <strong className="project-nav-title">{project.title}</strong>

@@ -64,13 +64,18 @@ export default function Hero() {
     let animId;
     const step = () => {
       const rect = el.getBoundingClientRect();
+      const heroSection = el.closest('section');
+      const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.5;
       const baseX = cx - ox;
       const baseY = cy - oy;
 
+      // Only push when user is viewing the Hero section (not scrolled down to About)
+      const isHeroInView = !heroRect || heroRect.bottom > window.innerHeight * 0.45;
+
       let beingPushed = false;
-      if (mouse.active) {
+      if (mouse.active && isHeroInView) {
         const dx = cx - mouse.x;
         const dy = cy - mouse.y;
         const dist = Math.hypot(dx, dy);
@@ -85,11 +90,11 @@ export default function Hero() {
         }
       }
 
-      // Very gentle return only when left alone; let it glide away freely when pushed!
-      const spring = beingPushed ? 0.0012 : 0.0055;
+      // Return gently when left alone, and return cleanly to home when scrolled away
+      const spring = beingPushed ? 0.0012 : isHeroInView ? 0.0055 : 0.04;
       vx += -ox * spring;
       vy += -oy * spring;
-      vRot += -rot * 0.02;
+      vRot += -rot * 0.025;
 
       vx *= 0.93;
       vy *= 0.93;
@@ -99,26 +104,32 @@ export default function Hero() {
       oy += vy;
       rot += vRot;
 
-      // Softly bounce/keep inside viewport bounds so it never disappears off-screen
-      const pad = 175;
+      // Keep inside Hero section bounds so it NEVER drops down into About Me when scrolling
+      const padX = 175;
       const targetX = baseX + ox;
-      const targetY = baseY + oy;
-      if (targetX < pad) {
-        ox = pad - baseX;
+      if (targetX < padX) {
+        ox = padX - baseX;
         vx = Math.abs(vx) * 0.45;
-      } else if (targetX > window.innerWidth - pad) {
-        ox = window.innerWidth - pad - baseX;
+      } else if (targetX > window.innerWidth - padX) {
+        ox = window.innerWidth - padX - baseX;
         vx = -Math.abs(vx) * 0.45;
       }
-      if (targetY < pad) {
-        oy = pad - baseY;
-        vy = Math.abs(vy) * 0.45;
-      } else if (targetY > window.innerHeight - pad) {
-        oy = window.innerHeight - pad - baseY;
-        vy = -Math.abs(vy) * 0.45;
+
+      if (heroRect) {
+        const halfH = rect.height * 0.5;
+        const minCenterY = heroRect.top + halfH + 16;
+        const maxCenterY = heroRect.bottom - halfH - 24;
+        const targetY = baseY + oy;
+        if (targetY < minCenterY) {
+          oy = minCenterY - baseY;
+          vy = Math.abs(vy) * 0.4;
+        } else if (targetY > maxCenterY) {
+          oy = maxCenterY - baseY;
+          vy = -Math.abs(vy) * 0.4;
+        }
       }
 
-      const maxOffset = 280;
+      const maxOffset = 260;
       const len = Math.hypot(ox, oy);
       if (len > maxOffset) {
         ox = (ox / len) * maxOffset;

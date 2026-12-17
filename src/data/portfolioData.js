@@ -60,6 +60,7 @@ export const skillGroups = [
     items: [
   { name: 'VS Code', iconClass: 'fa-solid fa-code' },
   { name: 'Visual Studio', iconClass: 'fa-solid fa-laptop-code' },
+  { name: 'Android Studio', iconClass: 'fa-brands fa-android' },
   { name: 'GitHub', iconClass: 'fa-brands fa-github' },
   { name: 'Postman', iconClass: 'fa-solid fa-paper-plane' },
   { name: 'MySQL', iconClass: 'fa-solid fa-database' },
@@ -85,7 +86,7 @@ export const projects = [
     description:
       'ระบบติดตามเวลาทำงานของคนขับรถบรรทุก โดยใช้ GPS ติดตามตำแหน่งและสถานะการทำงาน พร้อมระบบ Face Detection และบัตรประจำตัวเพื่อยืนยันตัวตนคนขับ มีการแจ้งเตือนเมื่อเกินเวลาขับขี่ที่กำหนด',
     tags: ['React.js', 'Node.js', 'GPS Tracking', 'Face Detection', 'Database'],
-    period: 'กรกฎาคม 2026 – ตุลาคม 2026',
+    period: 'พฤศจิกายน 2568 – ตุลาคม 2569',
     delay: 0,
     pdfUrl: encodeURI(
       '/projects/ปริญญานิพนธ์ ระบบติดตามระยะเวลาการปฎิบัติงานของพนักงานขับรถบรรทุก.pdf',
@@ -356,6 +357,19 @@ export const techStackList = [
     accentColor: '#7c3aed',
     cardTint: '#faf8ff',
     glowColor: 'rgba(139, 92, 246, 0.14)',
+  },
+  {
+    name: 'Android Studio',
+    role: 'เครื่องมือพัฒนาและทดสอบแอปพลิเคชันมือถือ',
+    description:
+      'ใช้พัฒนา ทดสอบบน Emulator และ Build แอปพลิเคชันระบบ Android ร่วมกับ Flutter และ Dart',
+    category: 'Tools & DevOps',
+    icon: 'Smartphone',
+    badge: 'Mobile IDE',
+    iconBg: 'linear-gradient(135deg, #10b981, #0ea5e9)',
+    accentColor: '#059669',
+    cardTint: '#f4fdf9',
+    glowColor: 'rgba(16, 185, 129, 0.16)',
   },
   {
     name: 'Arduino IDE & Raspberry Pi',
