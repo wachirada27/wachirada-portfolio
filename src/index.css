@@ -4904,6 +4904,36 @@ body[data-ocean-theme='moonlight'] footer p {
   position: fixed;
   inset: 0;
   z-index: 99999;
+  animation: xmasFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+/* Dedicated flat frosted-glass blur layer (no preserve-3d so Chrome ALWAYS blurs cleanly!) */
+.xmas-backdrop-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 250, 235, 0.62) 0%, transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(254, 240, 138, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(254, 205, 211, 0.2) 0%, transparent 45%),
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(225, 242, 255, 0.48) 0%,
+      rgba(125, 178, 218, 0.44) 58%,
+      rgba(22, 54, 88, 0.54) 100%
+    );
+  backdrop-filter: blur(11px) saturate(140%);
+  -webkit-backdrop-filter: blur(11px) saturate(140%);
+}
+
+/* Isolated 3D Perspective Stage */
+.xmas-3d-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4911,21 +4941,6 @@ body[data-ocean-theme='moonlight'] footer p {
   padding-top: clamp(28px, 5.5vh, 58px);
   perspective: 950px;
   transform-style: preserve-3d;
-  /* Dreamy luminous winter-twilight frosted glass with golden light depth */
-  background:
-    radial-gradient(circle at 50% 20%, rgba(255, 250, 235, 0.66) 0%, transparent 48%),
-    radial-gradient(circle at 20% 80%, rgba(254, 240, 138, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(254, 205, 211, 0.22) 0%, transparent 45%),
-    radial-gradient(
-      circle at 50% 30%,
-      rgba(225, 242, 255, 0.52) 0%,
-      rgba(125, 178, 218, 0.46) 58%,
-      rgba(22, 54, 88, 0.56) 100%
-    );
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
-  animation: xmasFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  overflow: hidden;
 }
 
 /* Delicate Warm Champagne Micro Fairy-Light String */
@@ -5275,15 +5290,44 @@ body[data-ocean-theme='moonlight'] footer p {
   }
 }
 
+.xmas-santa-aura {
+  position: absolute;
+  inset: -12% -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 52% 55%,
+    rgba(254, 240, 138, 0.38) 0%,
+    rgba(251, 191, 36, 0.14) 45%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  animation: xmasSantaAuraPulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes xmasSantaAuraPulse {
+  from {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
 .xmas-santa-img {
+  position: relative;
   width: clamp(270px, 38vw, 450px);
   height: auto;
   display: block;
-  filter: drop-shadow(0 14px 20px rgba(15, 41, 66, 0.16));
+  filter:
+    drop-shadow(0 18px 26px rgba(15, 41, 66, 0.24))
+    drop-shadow(0 0 18px rgba(254, 240, 138, 0.42));
   user-select: none;
 }
 
-/* Layer 3: Full-Width Deep 3D Parallax Paper-Cut Village */
+/* Layer 3: Full-Width Living 3D Parallax Paper-Cut Village */
 .xmas-village-wrap {
   position: absolute;
   left: -3.5%;
@@ -5302,18 +5346,107 @@ body[data-ocean-theme='moonlight'] footer p {
   animation: xmasVillageRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.xmas-village-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1152 / 379;
+  max-height: 48vh;
+  animation: xmasVillageBreathe 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes xmasVillageBreathe {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-3px) scale(1.006);
+  }
+}
+
 .xmas-village-img {
   width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: 48vh;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
   display: block;
   filter:
     drop-shadow(0 -10px 26px rgba(15, 38, 64, 0.22))
-    drop-shadow(0 0 28px rgba(254, 240, 138, 0.35));
+    drop-shadow(0 0 28px rgba(254, 240, 138, 0.38));
   user-select: none;
+}
+
+/* Pixel-Aligned Living Tree Stars, Baubles & Cozy Cottage Window Glows */
+.xmas-tree-glint {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #ffffff 0%, var(--glint-color) 42%, transparent 74%);
+  mix-blend-mode: screen;
+  filter: blur(0.8px);
+  animation: xmasGlintTwinkle 1.45s ease-in-out infinite alternate;
+}
+
+.xmas-tree-glint.is-star {
+  filter: blur(1.2px);
+  animation-duration: 1.2s;
+}
+
+.xmas-tree-glint.is-window {
+  filter: blur(4px);
+  animation: xmasWindowWarmth 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes xmasGlintTwinkle {
+  0% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@keyframes xmasWindowWarmth {
+  0% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+/* Soft Rising Chimney Smoke Wisps from the 2 Cozy Cottages */
+.xmas-chimney-smoke {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 72%);
+  filter: blur(3px);
+  pointer-events: none;
+  animation: xmasChimneyRise 3.2s ease-out infinite;
+}
+
+.xmas-chimney-smoke.cs-left-1 { left: 30.2%; top: 38%; animation-delay: 0s; }
+.xmas-chimney-smoke.cs-left-2 { left: 30.2%; top: 38%; animation-delay: 1.6s; }
+.xmas-chimney-smoke.cs-right-1 { left: 74.1%; top: 32%; animation-delay: 0.6s; }
+.xmas-chimney-smoke.cs-right-2 { left: 74.1%; top: 32%; animation-delay: 2.2s; }
+
+@keyframes xmasChimneyRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, -48px) scale(2.1);
+  }
 }
 
 @keyframes xmasVillageRise {

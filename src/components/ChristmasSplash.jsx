@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 // Delicate warm champagne-gold micro fairy lights (21 tiny glowing droplets along a graceful double-swag arc)
 const FAIRY_LIGHTS = Array.from({ length: 21 }, (_, idx) => {
   const t = idx / 20;
-  // Two gentle parabolic swags across the top
   const swag = t <= 0.5 ? (t - 0.25) / 0.25 : (t - 0.75) / 0.25;
   const dip = Math.round(12 + (1 - swag * swag) * 26);
   const warmPalette = ['#fff7d6', '#fde68a', '#fed7aa', '#fecdd3'];
@@ -14,6 +13,30 @@ const FAIRY_LIGHTS = Array.from({ length: 21 }, (_, idx) => {
     delay: ((idx * 0.23) % 1.6).toFixed(2),
   };
 });
+
+// Pixel-accurate twinkling lights & warm window glows mapped to xmas-village.png (1152x379)
+const TREE_SPARKLES = [
+  // Left big tree star & baubles
+  { id: 'ls', left: '14.9%', top: '9.5%', size: 28, color: '#fef08a', delay: '0s', type: 'star' },
+  { id: 'l1', left: '12.6%', top: '36%', size: 13, color: '#fb7185', delay: '0.3s' },
+  { id: 'l2', left: '16.9%', top: '42%', size: 12, color: '#fde047', delay: '0.6s' },
+  { id: 'l3', left: '11.8%', top: '56%', size: 13, color: '#7dd3fc', delay: '0.2s' },
+  { id: 'l4', left: '18.2%', top: '61%', size: 13, color: '#fb7185', delay: '0.75s' },
+  // Left cottage warm window glow
+  { id: 'lc', left: '33.6%', top: '55.5%', size: 32, color: '#fbbf24', delay: '0.4s', type: 'window' },
+  // Center tree star & baubles
+  { id: 'cs', left: '49.8%', top: '47%', size: 22, color: '#fef08a', delay: '0.5s', type: 'star' },
+  { id: 'c1', left: '48.8%', top: '65%', size: 11, color: '#fb7185', delay: '0.15s' },
+  { id: 'c2', left: '51.4%', top: '72%', size: 11, color: '#fde047', delay: '0.65s' },
+  // Right cottage warm window glow
+  { id: 'rc', left: '72.6%', top: '53%', size: 34, color: '#fbbf24', delay: '0.25s', type: 'window' },
+  // Right big tree star & baubles
+  { id: 'rs', left: '85.3%', top: '12%', size: 28, color: '#fef08a', delay: '0.2s', type: 'star' },
+  { id: 'r1', left: '83.1%', top: '38%', size: 12, color: '#fde047', delay: '0.45s' },
+  { id: 'r2', left: '87.5%', top: '44%', size: 12, color: '#7dd3fc', delay: '0.8s' },
+  { id: 'r3', left: '81.6%', top: '58%', size: 13, color: '#fb7185', delay: '0.35s' },
+  { id: 'r4', left: '88.6%', top: '60%', size: 13, color: '#fde047', delay: '0.7s' },
+];
 
 /* Synthesize joyful sleigh bells + warm jolly "Ho Ho Ho!" voice */
 function playSantaHoHoHo() {
@@ -551,13 +574,16 @@ export default function ChristmasSplash() {
         '--py': parallax.y.toFixed(3),
       }}
     >
+      {/* Separate flat frosted glass backdrop layer so blur ALWAYS works in Chrome */}
+      <div className="xmas-backdrop-blur" aria-hidden="true" />
+
       {/* Delicate Warm Champagne Fairy Lights across Top Edge */}
       <div className="xmas-fairy-string" aria-hidden="true">
         <svg className="xmas-fairy-wire" viewBox="0 0 1200 54" preserveAspectRatio="none">
           <path
             d="M0 12 Q300 52 600 12 Q900 52 1200 12"
             fill="none"
-            stroke="rgba(254, 240, 138, 0.42)"
+            stroke="rgba(254, 240, 138, 0.48)"
             strokeWidth="1.4"
           />
         </svg>
@@ -594,42 +620,70 @@ export default function ChristmasSplash() {
         ×
       </button>
 
-      {/* Layer 1: 3D Parallax Paper-Cut Merry Christmas Title & Welcome to WASHI Ribbon */}
-      <div className="xmas-title-wrap">
-        <img
-          src="/xmas-title.png"
-          alt="Welcome to WASHI – Merry Christmas!"
-          className="xmas-title-img"
-        />
-      </div>
+      {/* 3D Perspective Diorama Stage (isolated from backdrop-filter so blur stays crisp!) */}
+      <div className="xmas-3d-stage">
+        {/* Layer 1: 3D Parallax Paper-Cut Merry Christmas Title & Welcome to WASHI Ribbon */}
+        <div className="xmas-title-wrap">
+          <img
+            src="/xmas-title.png"
+            alt="Welcome to WASHI – Merry Christmas!"
+            className="xmas-title-img"
+          />
+        </div>
 
-      {/* Sculpted 3D Embossed Cream-Gold Button — "เข้าสู่หน้าเว็บ" (No Emoji) */}
-      {phase === 'gate' && (
-        <button
-          type="button"
-          className="xmas-enter-gift-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            startChristmasShow();
-          }}
-        >
-          <span className="xmas-btn-sheen" aria-hidden="true" />
-          <span className="xmas-btn-label">เข้าสู่หน้าเว็บ</span>
-        </button>
-      )}
+        {/* Sculpted 3D Embossed Cream-Gold Button — "เข้าสู่หน้าเว็บ" (No Emoji) */}
+        {phase === 'gate' && (
+          <button
+            type="button"
+            className="xmas-enter-gift-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              startChristmasShow();
+            }}
+          >
+            <span className="xmas-btn-sheen" aria-hidden="true" />
+            <span className="xmas-btn-label">เข้าสู่หน้าเว็บ</span>
+          </button>
+        )}
 
-      {/* Layer 2: 3D Paper-Cut Santa Drives to Center -> Tosses Gifts -> Enters Site */}
-      {(phase === 'playing' || phase === 'leaving') && (
-        <div className={`xmas-santa-track is-${santaState}`} aria-hidden="true">
-          <div className="xmas-santa-bob">
-            <img src="/xmas-santa.png" alt="" className="xmas-santa-img" />
+        {/* Layer 2: Lively 3D Paper-Cut Santa Drives to Center -> Tosses Gifts -> Enters Site */}
+        {(phase === 'playing' || phase === 'leaving') && (
+          <div className={`xmas-santa-track is-${santaState}`} aria-hidden="true">
+            <div className="xmas-santa-bob">
+              <div className="xmas-santa-aura" />
+              <img src="/xmas-santa.png" alt="" className="xmas-santa-img" />
+            </div>
+          </div>
+        )}
+
+        {/* Layer 3: Full-Width Living 3D Paper-Cut Winter Village with Aligned Lights & Chimney Smoke */}
+        <div className="xmas-village-wrap" aria-hidden="true">
+          <div className="xmas-village-stage">
+            <img src="/xmas-village.png" alt="" className="xmas-village-img" />
+
+            {/* Warm rising chimney smoke puffs from both cozy cottages */}
+            <span className="xmas-chimney-smoke cs-left-1" />
+            <span className="xmas-chimney-smoke cs-left-2" />
+            <span className="xmas-chimney-smoke cs-right-1" />
+            <span className="xmas-chimney-smoke cs-right-2" />
+
+            {/* Pixel-aligned twinkling tree stars, ornaments, and warm cottage window glows */}
+            {TREE_SPARKLES.map((s) => (
+              <span
+                key={s.id}
+                className={`xmas-tree-glint${s.type ? ` is-${s.type}` : ''}`}
+                style={{
+                  left: s.left,
+                  top: s.top,
+                  width: `${s.size}px`,
+                  height: `${s.size}px`,
+                  '--glint-color': s.color,
+                  animationDelay: s.delay,
+                }}
+              />
+            ))}
           </div>
         </div>
-      )}
-
-      {/* Layer 3: Full-Width 3D Parallax Paper-Cut Winter Village with Warm Rim Glow */}
-      <div className="xmas-village-wrap" aria-hidden="true">
-        <img src="/xmas-village.png" alt="" className="xmas-village-img" />
       </div>
     </div>
   );
