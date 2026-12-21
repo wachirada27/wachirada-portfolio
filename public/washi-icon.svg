@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="washiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f27c8c" />
+      <stop offset="100%" stop-color="#df5e74" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="94" height="94" rx="22" fill="#ffffff" stroke="#f8d7df" stroke-width="4" />
+  <text
+    x="50"
+    y="59"
+    text-anchor="middle"
+    fill="url(#washiGrad)"
+    font-family="Poppins, Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="900"
+    letter-spacing="-0.6"
+  >
+    WASHI
+  </text>
+</svg>
