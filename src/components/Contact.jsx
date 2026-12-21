@@ -99,7 +99,7 @@ export default function Contact() {
                 />
               </div>
               <div className="contact-link-text">
-                <strong>Download CV</strong>
+                <strong>Download Resume</strong>
                 <span>{personalInfo.resumeFilename}</span>
               </div>
               <span className="contact-link-arrow">

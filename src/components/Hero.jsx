@@ -214,7 +214,7 @@ export default function Hero() {
                 rel="noreferrer"
                 className="btn-primary"
               >
-                <i className="fa-solid fa-file-arrow-down" /> Download CV
+                <i className="fa-solid fa-file-arrow-down" /> Download Resume
               </a>
               <a
                 href="#contact"
