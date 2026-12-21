@@ -97,44 +97,92 @@ function ThesisBookCard({
         <div className="thesis-flipbook">
           <div className="fb-cover-back" />
 
-          {/* Left Static Base Page */}
+          {/* Page 01: Left Base – System Overview Screen */}
           <div className="fb-page fb-base-left">
-            <span className="fb-head">CHAPTER 01</span>
-            <strong className="fb-title">Truck Driver Monitoring</strong>
-            <div className="fb-lines">
-              <i />
-              <i />
-              <i />
-              <i />
+            <span className="fb-head">SYSTEM</span>
+            <div className="fb-hero-card">
+              <svg className="fb-hero-svg" viewBox="0 0 64 38" fill="none">
+                <rect x="4" y="10" width="34" height="19" rx="3.5" fill="#0284c7" />
+                <path d="M38 15H50L56 22V29H38V15Z" fill="#38bdf8" />
+                <rect x="41" y="17.5" width="9" height="5" rx="1.5" fill="#e0f2fe" />
+                <circle cx="15" cy="30" r="4.5" fill="#0e2130" stroke="#ffffff" strokeWidth="1.5" />
+                <circle cx="47" cy="30" r="4.5" fill="#0e2130" stroke="#ffffff" strokeWidth="1.5" />
+                <path d="M12 19H30" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" />
+                <path d="M12 23H24" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+            <strong className="fb-title">Driver Monitor</strong>
+            <div className="fb-pill-row">
+              <span className="fb-pill sky">GPS</span>
+              <span className="fb-pill rose">FaceID</span>
             </div>
             <span className="fb-num">01</span>
           </div>
 
-          {/* Right Static Base Page */}
+          {/* Page 06: Right Base – Open Full PDF CTA */}
           <div className="fb-page fb-base-right">
-            <span className="fb-head">OPEN PDF</span>
-            <pre className="fb-code">{`// ready\nopenThesis();\nstatus = OK;`}</pre>
-            <div className="fb-badge-mini">PDF</div>
+            <span className="fb-head">THESIS</span>
+            <div className="fb-pdf-card">
+              <svg className="fb-pdf-svg" viewBox="0 0 40 44" fill="none">
+                <path d="M7 4H25L34 13V40H7V4Z" fill="#ffffff" stroke="#0284c7" strokeWidth="2.2" strokeLinejoin="round" />
+                <path d="M25 4V13H34" stroke="#0284c7" strokeWidth="2.2" strokeLinejoin="round" />
+                <rect x="12" y="21" width="17" height="3" rx="1.5" fill="#bae6fd" />
+                <rect x="12" y="27" width="13" height="3" rx="1.5" fill="#bae6fd" />
+                <rect x="12" y="33" width="9" height="3" rx="1.5" fill="#f472b6" />
+              </svg>
+            </div>
+            <div className="fb-badge-mini">OPEN PDF</div>
             <span className="fb-num">06</span>
           </div>
 
           {/* Double-Sided Flipping Sheet 2 (under Sheet 1) */}
           <div className="fb-sheet fb-s2">
+            {/* Page 04: Driving Time Gauge Dashboard */}
             <div className="fb-face fb-front">
-              <span className="fb-head">03 · faceId.js</span>
-              <pre className="fb-code">{`async function\nverify(img) {\n  return await\n    faceAPI(img);\n}`}</pre>
+              <span className="fb-head">TIMER</span>
+              <div className="fb-gauge-wrap">
+                <svg className="fb-gauge-svg" viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="21" stroke="#e2edf5" strokeWidth="5.5" />
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="21"
+                    stroke="url(#fbGaugeGrad)"
+                    strokeWidth="5.5"
+                    strokeLinecap="round"
+                    strokeDasharray="106 132"
+                    transform="rotate(-90 28 28)"
+                  />
+                  <defs>
+                    <linearGradient id="fbGaugeGrad" x1="6" y1="6" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#0ea5e9" />
+                      <stop offset="1" stopColor="#f43f5e" />
+                    </linearGradient>
+                  </defs>
+                  <text x="28" y="31" textAnchor="middle" fill="#0e2130" fontSize="11" fontWeight="800">
+                    7.5h
+                  </text>
+                </svg>
+              </div>
+              <div className="fb-bar-track">
+                <span className="fb-bar-fill" style={{ width: '88%' }} />
+              </div>
               <span className="fb-num">04</span>
             </div>
+
+            {/* Page 05: Overtime Fatigue Alert Screen */}
             <div className="fb-face fb-back">
-              <span className="fb-head">03 · ALERT</span>
-              <div className="fb-alert-box">
-                <span className="fb-alert-dot" />
-                <span>DRIVE &gt; 8h</span>
-              </div>
-              <div className="fb-lines">
-                <i />
-                <i />
-                <i />
+              <span className="fb-head">ALERT</span>
+              <div className="fb-alert-panel">
+                <svg className="fb-alert-svg" viewBox="0 0 44 38" fill="none">
+                  <path d="M22 4L40 34H4L22 4Z" fill="#ffe4e6" stroke="#e11d48" strokeWidth="2.6" strokeLinejoin="round" />
+                  <line x1="22" y1="14" x2="22" y2="23" stroke="#e11d48" strokeWidth="2.8" strokeLinecap="round" />
+                  <circle cx="22" cy="28.5" r="1.8" fill="#e11d48" />
+                </svg>
+                <div className="fb-alert-box">
+                  <span className="fb-alert-dot" />
+                  <span>REST &gt; 8h</span>
+                </div>
               </div>
               <span className="fb-num">05</span>
             </div>
@@ -142,27 +190,39 @@ function ThesisBookCard({
 
           {/* Double-Sided Flipping Sheet 1 (top sheet) */}
           <div className="fb-sheet fb-s1">
+            {/* Page 02: Live GPS Route Map */}
             <div className="fb-face fb-front">
-              <span className="fb-head">01 · tracker.js</span>
-              <pre className="fb-code">{`const track = () => {\n  gps.watch(pos);\n  if (hrs > 8) {\n    alert("REST");\n  }\n};`}</pre>
+              <span className="fb-head">GPS MAP</span>
+              <svg className="fb-map-svg" viewBox="0 0 76 62" fill="none">
+                <path d="M4 16H72M4 42H72M24 4V58M54 4V58" stroke="#ffffff" strokeWidth="3" />
+                <path
+                  d="M12 50C18 36 32 40 38 28C44 16 56 22 62 12"
+                  stroke="#0284c7"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeDasharray="3.5 2.5"
+                />
+                <circle cx="12" cy="50" r="3.2" fill="#10b981" stroke="#ffffff" strokeWidth="1.2" />
+                <circle cx="38" cy="28" r="3.4" fill="#0284c7" stroke="#ffffff" strokeWidth="1.2" />
+                <circle cx="62" cy="12" r="6" fill="rgba(239,68,68,0.22)" />
+                <circle cx="62" cy="12" r="3.2" fill="#ef4444" stroke="#ffffff" strokeWidth="1.2" />
+              </svg>
+              <span className="fb-pill sky full">LIVE TRACK</span>
               <span className="fb-num">02</span>
             </div>
+
+            {/* Page 03: FaceID Verification Scan */}
             <div className="fb-face fb-back">
-              <span className="fb-head">02 · GPS MAP</span>
-              <svg className="fb-map-svg" viewBox="0 0 76 62" fill="none">
-                <path d="M 4 16 L 72 16 M 4 42 L 72 42 M 24 4 L 24 58 M 54 4 L 54 58" stroke="#ffffff" strokeWidth="3" />
-                <path
-                  d="M 12 50 C 18 36, 32 40, 38 28 C 44 16, 56 22, 62 12"
-                  stroke="#0284c7"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeDasharray="3 2"
-                />
-                <circle cx="12" cy="50" r="3" fill="#10b981" stroke="#ffffff" strokeWidth="1" />
-                <circle cx="62" cy="12" r="5.5" fill="rgba(239,68,68,0.22)" />
-                <circle cx="62" cy="12" r="3" fill="#ef4444" stroke="#ffffff" strokeWidth="1.2" />
-              </svg>
-              <span className="fb-coord">14.98°N · 102.1°E</span>
+              <span className="fb-head">FACE ID</span>
+              <div className="fb-face-cam">
+                <svg className="fb-face-svg" viewBox="0 0 60 52" fill="none">
+                  <path d="M8 14V8H14M46 8H52V14M8 38V44H14M46 44H52V38" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
+                  <circle cx="30" cy="22" r="8" fill="#bae6fd" />
+                  <path d="M18 40C18 33 23 30 30 30C37 30 42 33 42 40" fill="#7dd3fc" />
+                  <line x1="12" y1="25" x2="48" y2="25" stroke="#38bdf8" strokeWidth="1.6" strokeDasharray="3 2" />
+                </svg>
+              </div>
+              <span className="fb-pill mint full">VERIFIED ✓</span>
               <span className="fb-num">03</span>
             </div>
           </div>
