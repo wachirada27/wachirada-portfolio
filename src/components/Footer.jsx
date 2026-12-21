@@ -6,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="container">
         <p>
-          Made by <span>{personalInfo.fullName}</span>
+          <span>WASHI</span> - {personalInfo.fullName}
         </p>
       </div>
     </footer>
