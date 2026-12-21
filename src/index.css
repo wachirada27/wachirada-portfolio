@@ -4953,6 +4953,62 @@ body[data-ocean-theme='moonlight'] footer p {
   z-index: 7;
 }
 
+.xmas-enter-gift-btn {
+  position: relative;
+  z-index: 12;
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 2px solid #fef08a;
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  font-family: 'Poppins', 'Sarabun', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 14px 32px rgba(190, 18, 60, 0.36),
+    0 0 24px rgba(254, 240, 138, 0.5);
+  animation: xmasGiftBtnPulse 1.6s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.xmas-enter-gift-btn:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 18px 38px rgba(190, 18, 60, 0.45),
+    0 0 32px rgba(254, 240, 138, 0.7);
+}
+
+.xmas-gift-bounce {
+  font-size: 1.25rem;
+  display: inline-block;
+  animation: xmasGiftWiggle 1.2s ease-in-out infinite;
+}
+
+@keyframes xmasGiftBtnPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes xmasGiftWiggle {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg) translateY(-2px);
+  }
+}
+
 .xmas-close-btn {
   position: absolute;
   top: 18px;
@@ -5013,37 +5069,88 @@ body[data-ocean-theme='moonlight'] footer p {
   }
 }
 
-/* Layer 2: Paper-Cut Santa & Reindeer Gliding Left -> Right */
+/* Layer 2: Paper-Cut Santa Drives In Slowly -> Parks at Center -> Tosses Gifts -> Exits Right */
 .xmas-santa-track {
   position: absolute;
-  top: clamp(39%, 44vh, 49%);
-  left: 0;
+  top: clamp(38%, 43vh, 48%);
+  left: 50%;
   z-index: 6;
   pointer-events: none;
   will-change: transform;
-  animation: xmasSantaFly 3.65s linear forwards;
+  transform: translate3d(-50%, 0, 0);
 }
 
-@keyframes xmasSantaFly {
+.xmas-santa-track.is-entering {
+  animation: xmasSantaDriveIn 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.xmas-santa-track.is-parked {
+  transform: translate3d(-50%, 0, 0);
+  animation: xmasSantaParkHop 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.xmas-santa-track.is-exiting {
+  animation: xmasSantaDriveOut 1.75s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+@keyframes xmasSantaDriveIn {
   from {
-    transform: translate3d(-460px, 12px, 0);
+    transform: translate3d(calc(-50vw - 260px), 12px, 0);
   }
   to {
-    transform: translate3d(calc(100vw + 80px), -16px, 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes xmasSantaParkHop {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(-50%, -18px, 0) scale(1.06) rotate(-2deg);
+  }
+  70% {
+    transform: translate3d(-50%, 4px, 0) scale(0.98) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes xmasSantaDriveOut {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(50vw + 260px), -20px, 0);
   }
 }
 
 .xmas-santa-bob {
+  position: relative;
   will-change: transform;
   animation: xmasGlideBob 1.15s ease-in-out infinite alternate;
 }
 
-@keyframes xmasGlideBob {
+.xmas-santa-track.is-parked .xmas-santa-bob {
+  animation: xmasParkedSway 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes xmasParkedSway {
   from {
-    transform: translateY(-9px) rotate(-1.5deg);
+    transform: translateY(-3px) rotate(-0.8deg);
   }
   to {
-    transform: translateY(9px) rotate(1.5deg);
+    transform: translateY(3px) rotate(0.8deg);
+  }
+}
+
+@keyframes xmasGlideBob {
+  from {
+    transform: translateY(-10px) rotate(-1.8deg);
+  }
+  to {
+    transform: translateY(10px) rotate(1.8deg);
   }
 }
 
