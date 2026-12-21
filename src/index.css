@@ -4898,3 +4898,196 @@ body[data-ocean-theme='moonlight'] footer {
 body[data-ocean-theme='moonlight'] footer p {
   color: #e0f2fe;
 }
+
+/* ===== MERRY CHRISTMAS 3D PAPER-CUT ANIMATED SCENE ===== */
+.xmas-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(16px, 4vh, 42px);
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(228, 245, 255, 0.34) 58%,
+    rgba(198, 234, 252, 0.28) 100%
+  );
+  backdrop-filter: blur(5px) saturate(125%);
+  -webkit-backdrop-filter: blur(5px) saturate(125%);
+  animation: xmasFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+.xmas-splash.is-leaving {
+  animation: xmasFadeOut 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes xmasFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xmasFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.xmas-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.xmas-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 12;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 41, 66, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  color: #1e3a5f;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.xmas-close-btn:hover {
+  background: #df5e74;
+  border-color: transparent;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Layer 1: Paper-Cut Title & Ribbon */
+.xmas-title-wrap {
+  position: relative;
+  z-index: 5;
+  width: min(640px, 90vw);
+  display: flex;
+  justify-content: center;
+  animation: xmasTitlePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.xmas-title-img {
+  width: 100%;
+  height: auto;
+  max-height: 38vh;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(15, 41, 66, 0.08));
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes xmasTitlePop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Layer 2: Paper-Cut Santa & Reindeer Gliding Left -> Right */
+.xmas-santa-track {
+  position: absolute;
+  top: clamp(39%, 44vh, 49%);
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform;
+  animation: xmasSantaFly 3.65s linear forwards;
+}
+
+@keyframes xmasSantaFly {
+  from {
+    transform: translate3d(-460px, 12px, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw + 80px), -16px, 0);
+  }
+}
+
+.xmas-santa-bob {
+  will-change: transform;
+  animation: xmasGlideBob 1.15s ease-in-out infinite alternate;
+}
+
+@keyframes xmasGlideBob {
+  from {
+    transform: translateY(-9px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(9px) rotate(1.5deg);
+  }
+}
+
+.xmas-santa-img {
+  width: clamp(270px, 38vw, 450px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 20px rgba(15, 41, 66, 0.16));
+  user-select: none;
+}
+
+/* Layer 3: Full-Width 3D Paper-Cut Village (Edge-to-Edge) */
+.xmas-village-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  animation: xmasVillageRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.xmas-village-img {
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  max-height: 48vh;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: drop-shadow(0 -6px 18px rgba(15, 41, 66, 0.08));
+  user-select: none;
+}
+
+@keyframes xmasVillageRise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
