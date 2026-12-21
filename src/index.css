@@ -4924,8 +4924,8 @@ body[data-ocean-theme='moonlight'] footer p {
       rgba(125, 178, 218, 0.44) 58%,
       rgba(22, 54, 88, 0.54) 100%
     );
-  backdrop-filter: blur(11px) saturate(140%);
-  -webkit-backdrop-filter: blur(11px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 /* Isolated 3D Perspective Stage */
