@@ -1,9 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+// Delicate warm champagne-gold micro fairy lights (21 tiny glowing droplets along a graceful double-swag arc)
+const FAIRY_LIGHTS = Array.from({ length: 21 }, (_, idx) => {
+  const t = idx / 20;
+  // Two gentle parabolic swags across the top
+  const swag = t <= 0.5 ? (t - 0.25) / 0.25 : (t - 0.75) / 0.25;
+  const dip = Math.round(12 + (1 - swag * swag) * 26);
+  const warmPalette = ['#fff7d6', '#fde68a', '#fed7aa', '#fecdd3'];
+  return {
+    id: idx + 1,
+    dip,
+    color: warmPalette[idx % warmPalette.length],
+    delay: ((idx * 0.23) % 1.6).toFixed(2),
+  };
+});
+
 /* Synthesize joyful sleigh bells + warm jolly "Ho Ho Ho!" voice */
 function playSantaHoHoHo() {
   try {
-    // 1. Deep jolly Santa voice ("Ho! Ho! Ho!")
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance('Ho! Ho! Ho! Merry Christmas!');
@@ -19,7 +33,6 @@ function playSantaHoHoHo() {
       window.speechSynthesis.speak(utter);
     }
 
-    // 2. Warm jolly "Ho - Ho - Ho" formant laugh + sparkling sleigh bells
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return false;
     const ctx = new AudioCtx();
@@ -29,7 +42,6 @@ function playSantaHoHoHo() {
 
     const now = ctx.currentTime;
 
-    // 3 jolly "Ho - Ho - Ho!" bass vocal bounces
     const hoTimes = [0.06, 0.52, 0.98];
     const hoFreqs = [132, 122, 108];
     hoTimes.forEach((offset, idx) => {
@@ -64,7 +76,6 @@ function playSantaHoHoHo() {
       sub.stop(now + offset + 0.38);
     });
 
-    // Jingle Bells sparkle motif
     const jingle = [
       { f: 1318.5, t: 0.05 },
       { f: 1318.5, t: 0.24 },
@@ -122,12 +133,12 @@ function playGiftTossChime() {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, t);
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.linearRampToValueAtTime(0.08, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      gain.gain.linearRampToValueAtTime(0.09, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(t);
-      osc.stop(t + 0.35);
+      osc.stop(t + 0.36);
     });
     setTimeout(() => {
       ctx.close().catch(() => {});
@@ -140,8 +151,11 @@ function playGiftTossChime() {
 export default function ChristmasSplash() {
   const [phase, setPhase] = useState('gate'); // 'gate' | 'playing' | 'leaving' | 'gone'
   const [santaState, setSantaState] = useState('entering'); // 'entering' | 'parked'
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const snowCanvasRef = useRef(null);
   const giftBurstTriggeredRef = useRef(false);
+  const santaPlayingRef = useRef(false);
+  const santaStartTimeRef = useRef(0);
   const timersRef = useRef([]);
 
   const clearAllTimers = () => {
@@ -153,25 +167,24 @@ export default function ChristmasSplash() {
     clearAllTimers();
     setPhase('playing');
     setSantaState('entering');
+    santaPlayingRef.current = true;
+    santaStartTimeRef.current = performance.now();
 
-    // 1. Guaranteed Santa voice ("Ho! Ho! Ho!") + Jingle Bells on click!
     playSantaHoHoHo();
 
-    // 2. Santa reaches center (~2.1s) -> parks & tosses 3D gift boxes!
     const parkTimer = setTimeout(() => {
       setSantaState('parked');
       giftBurstTriggeredRef.current = true;
       playGiftTossChime();
     }, 2100);
 
-    // 3. Smoothly fade into normal portfolio right after gift toss (~3.6s)
     const leaveTimer = setTimeout(() => {
       setPhase('leaving');
-    }, 3600);
+    }, 3750);
 
     const hideTimer = setTimeout(() => {
       setPhase('gone');
-    }, 4250);
+    }, 4450);
 
     timersRef.current = [parkTimer, leaveTimer, hideTimer];
   };
@@ -185,7 +198,7 @@ export default function ChristmasSplash() {
     };
   }, []);
 
-  // 60fps Volumetric Snowfall + Live Tossed 3D Gift Boxes + Golden Confetti Sparkles
+  // 60fps Champagne Bokeh + Volumetric Snowfall + Golden Stardust + 3D Gift Boxes
   useEffect(() => {
     if (phase === 'gone') return undefined;
     const canvas = snowCanvasRef.current;
@@ -207,75 +220,93 @@ export default function ChristmasSplash() {
     resize();
     window.addEventListener('resize', resize);
 
-    // 1. Multi-layer snowfall
-    const flakes = Array.from({ length: 175 }, () => {
-      const depth = Math.random();
-      const isGold = Math.random() > 0.84;
+    // 1. Soft Champagne-Gold & Warm Pearl Bokeh Lights (luxurious & cohesive!)
+    const BOKEH_TONES = [
+      [255, 243, 196], // warm champagne
+      [253, 224, 130], // soft gold
+      [254, 215, 226], // blush rose
+      [224, 242, 254], // ice pearl
+    ];
+    const bokehOrbs = Array.from({ length: 24 }, (_, i) => {
+      const rgb = BOKEH_TONES[i % BOKEH_TONES.length];
       return {
         x: Math.random() * W,
-        y: Math.random() * H,
-        r: 1.2 + depth * 4.4,
-        vy: 0.65 + depth * 2.1,
-        vx: 0.25 + depth * 0.72,
-        swayAmp: 0.35 + depth * 0.95,
-        swayFreq: 0.009 + Math.random() * 0.015,
+        y: Math.random() * H * 0.78,
+        r: 22 + Math.random() * 52,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: -0.08 - Math.random() * 0.16,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.38 + depth * 0.56,
-        isGold,
-        bokeh: depth > 0.66,
+        speed: 0.018 + Math.random() * 0.025,
+        rgb,
       };
     });
 
-    // 2. Tossed Gift Boxes + Sparkling Confetti (spawned when Santa reaches center!)
+    // 2. Crisp Multi-Depth Volumetric Snowfall (190 flakes)
+    const flakes = Array.from({ length: 190 }, () => {
+      const depth = Math.random();
+      const isGold = Math.random() > 0.86;
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.0 + depth * 4.2,
+        vy: 0.55 + depth * 1.9,
+        vx: 0.22 + depth * 0.65,
+        swayAmp: 0.3 + depth * 0.85,
+        swayFreq: 0.008 + Math.random() * 0.014,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.36 + depth * 0.58,
+        isGold,
+        bokeh: depth > 0.65,
+      };
+    });
+
+    // 3. Tossed 3D Paper-Craft Gift Boxes + Golden Sparkles
     const tossedGifts = [];
     const sparkles = [];
     let giftsSpawned = false;
 
     const GIFT_PALETTES = [
-      { body: '#e11d48', side: '#9f1239', ribbon: '#fef08a' },
-      { body: '#38bdf8', side: '#0369a1', ribbon: '#ffffff' },
-      { body: '#f59e0b', side: '#b45309', ribbon: '#e11d48' },
-      { body: '#10b981', side: '#065f46', ribbon: '#fef08a' },
-      { body: '#f472b6', side: '#be185d', ribbon: '#ffffff' },
-      { body: '#fb7185', side: '#be123c', ribbon: '#fef08a' },
+      { body: '#d94862', side: '#9f2a42', ribbon: '#fef08a' },
+      { body: '#6eb5d8', side: '#3d7fa3', ribbon: '#fffbeb' },
+      { body: '#e6b25c', side: '#b07e2d', ribbon: '#be123c' },
+      { body: '#4b9e7a', side: '#2b6b50', ribbon: '#fef08a' },
+      { body: '#ec8fa4', side: '#b85c72', ribbon: '#ffffff' },
     ];
 
     const spawnTossedGifts = () => {
       const originX = W * 0.5;
       const originY = H * 0.48;
 
-      // 7 adorable 3D gift boxes tossed upward & outward from Santa's sleigh!
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < 8; i++) {
         const pal = GIFT_PALETTES[i % GIFT_PALETTES.length];
-        const spread = (i - 3) * 1.45 + (Math.random() - 0.5) * 0.8;
+        const spread = (i - 3.5) * 1.38 + (Math.random() - 0.5) * 0.65;
         tossedGifts.push({
           x: originX + (Math.random() - 0.5) * 34,
           y: originY + (Math.random() - 0.5) * 16,
-          vx: spread * 1.65,
-          vy: -(4.2 + Math.random() * 3.6),
-          gravity: 0.16 + Math.random() * 0.04,
-          size: 24 + Math.random() * 14,
-          rot: (Math.random() - 0.5) * 0.5,
-          vRot: (Math.random() - 0.5) * 0.11,
+          vx: spread * 1.55,
+          vy: -(4.3 + Math.random() * 3.5),
+          gravity: 0.155 + Math.random() * 0.035,
+          size: 24 + Math.random() * 13,
+          rot: (Math.random() - 0.5) * 0.45,
+          vRot: (Math.random() - 0.5) * 0.1,
           scale: 0.25,
           pal,
           bounced: false,
         });
       }
 
-      // 42 golden & pastel burst sparkles around the toss!
-      for (let j = 0; j < 42; j++) {
+      for (let j = 0; j < 52; j++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 1.6 + Math.random() * 5.2;
+        const speed = 1.5 + Math.random() * 5.2;
         sparkles.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 3 + Math.random() * 6,
+          vy: Math.sin(angle) * speed - 1.6,
+          size: 3.5 + Math.random() * 6.5,
           life: 1,
-          decay: 0.014 + Math.random() * 0.015,
-          color: ['#fbbf24', '#f43f5e', '#38bdf8', '#34d399', '#fef08a'][j % 5],
+          decay: 0.012 + Math.random() * 0.014,
+          color: ['#fef08a', '#fbbf24', '#fecdd3', '#ffffff'][j % 4],
         });
       }
     };
@@ -287,12 +318,10 @@ export default function ChristmasSplash() {
       ctx.translate(g.x, g.y);
       ctx.rotate(g.rot);
 
-      // Soft drop shadow
-      ctx.shadowColor = 'rgba(15, 41, 66, 0.22)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetY = 5;
+      ctx.shadowColor = 'rgba(12, 28, 48, 0.28)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 6;
 
-      // Front face
       ctx.fillStyle = g.pal.body;
       ctx.beginPath();
       ctx.roundRect(-s / 2, -s / 2, s, s * 0.88, 4);
@@ -300,7 +329,6 @@ export default function ChristmasSplash() {
 
       ctx.shadowColor = 'transparent';
 
-      // 3D right side bevel
       ctx.fillStyle = g.pal.side;
       ctx.beginPath();
       ctx.moveTo(s / 2, -s / 2 + 2);
@@ -310,7 +338,6 @@ export default function ChristmasSplash() {
       ctx.closePath();
       ctx.fill();
 
-      // 3D top lid
       ctx.fillStyle = g.pal.body;
       ctx.beginPath();
       ctx.moveTo(-s / 2 + 2, -s / 2);
@@ -322,12 +349,10 @@ export default function ChristmasSplash() {
       ctx.fillStyle = 'rgba(255,255,255,0.28)';
       ctx.fill();
 
-      // Ribbons
       ctx.fillStyle = g.pal.ribbon;
       ctx.fillRect(-s * 0.09, -s / 2, s * 0.18, s * 0.88);
       ctx.fillRect(-s / 2, -s * 0.14, s, s * 0.17);
 
-      // Cute bow on top
       const bx = d * 0.45;
       const by = -s / 2 - d * 0.55 - 2;
       ctx.beginPath();
@@ -355,7 +380,7 @@ export default function ChristmasSplash() {
     let rafId;
     let t = 0;
 
-    const render = () => {
+    const render = (now) => {
       t += 1;
       ctx.clearRect(0, 0, W, H);
 
@@ -364,7 +389,49 @@ export default function ChristmasSplash() {
         spawnTossedGifts();
       }
 
-      // Draw Snowfall
+      if (santaPlayingRef.current) {
+        const dt = now - santaStartTimeRef.current;
+        if (dt < 2150) {
+          const p = Math.min(1, dt / 2100);
+          const easeOut = 1 - Math.pow(1 - p, 3);
+          const sx = -180 + easeOut * (W * 0.5 + 180) - 90;
+          const sy = H * 0.47 + Math.sin(t * 0.12) * 10;
+          for (let k = 0; k < 2; k++) {
+            sparkles.push({
+              x: sx + (Math.random() - 0.5) * 30,
+              y: sy + (Math.random() - 0.5) * 24,
+              vx: -1.1 - Math.random() * 1.4,
+              vy: (Math.random() - 0.5) * 0.7,
+              size: 3 + Math.random() * 5.5,
+              life: 1,
+              decay: 0.022 + Math.random() * 0.015,
+              color: Math.random() > 0.3 ? '#fef08a' : '#ffffff',
+            });
+          }
+        }
+      }
+
+      // 1. Soft Warm Champagne Bokeh
+      for (let i = 0; i < bokehOrbs.length; i++) {
+        const b = bokehOrbs[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y < -b.r) {
+          b.y = H + b.r;
+          b.x = Math.random() * W;
+        }
+        const pulse = 0.16 + 0.16 * (0.5 + 0.5 * Math.sin(t * b.speed + b.phase));
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        g.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${pulse})`);
+        g.addColorStop(0.55, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${pulse * 0.35})`);
+        g.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Volumetric Snowfall
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.vy;
@@ -378,36 +445,36 @@ export default function ChristmasSplash() {
         if (f.x < -12) f.x = W + 12;
 
         if (f.isGold) {
-          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
-          g.addColorStop(0, `rgba(245, 180, 65, ${f.alpha * 0.85})`);
-          g.addColorStop(1, 'rgba(245, 180, 65, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (f.bokeh) {
           const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.8);
-          g.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
-          g.addColorStop(0.55, `rgba(186, 230, 253, ${f.alpha * 0.55})`);
-          g.addColorStop(1, 'rgba(186, 230, 253, 0)');
+          g.addColorStop(0, `rgba(254, 240, 138, ${f.alpha * 0.95})`);
+          g.addColorStop(1, 'rgba(254, 240, 138, 0)');
           ctx.fillStyle = g;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r * 1.8, 0, Math.PI * 2);
           ctx.fill();
+        } else if (f.bokeh) {
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
+          g.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+          g.addColorStop(0.55, `rgba(224, 242, 254, ${f.alpha * 0.5})`);
+          g.addColorStop(1, 'rgba(224, 242, 254, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+          ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Update & draw sparkle confetti burst
+      // 3. Golden Sparkles & Stardust
       for (let i = sparkles.length - 1; i >= 0; i--) {
         const sp = sparkles[i];
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vy += 0.06;
+        sp.vy += 0.05;
         sp.vx *= 0.985;
         sp.life -= sp.decay;
         if (sp.life <= 0) {
@@ -417,7 +484,7 @@ export default function ChristmasSplash() {
         drawFourPointStar(sp.x, sp.y, sp.size * sp.life, sp.color, sp.life);
       }
 
-      // Update & draw tossed 3D gift boxes (with soft bounce on snow!)
+      // 4. Tossed 3D Gift Boxes
       const snowFloorY = H - Math.max(36, H * 0.08);
       for (let i = 0; i < tossedGifts.length; i++) {
         const g = tossedGifts[i];
@@ -456,6 +523,12 @@ export default function ChristmasSplash() {
 
   if (phase === 'gone') return null;
 
+  const handleMouseMove = (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    setParallax({ x: nx, y: ny });
+  };
+
   const handleBackdropClick = () => {
     if (phase === 'gate') {
       startChristmasShow();
@@ -471,12 +544,42 @@ export default function ChristmasSplash() {
       className={`xmas-splash${phase === 'leaving' ? ' is-leaving' : ''}`}
       role="dialog"
       aria-label="Merry Christmas Greeting"
+      onMouseMove={handleMouseMove}
       onClick={handleBackdropClick}
+      style={{
+        '--px': parallax.x.toFixed(3),
+        '--py': parallax.y.toFixed(3),
+      }}
     >
-      {/* 60fps Volumetric Snowfall + Tossed 3D Gift Boxes + Confetti */}
+      {/* Delicate Warm Champagne Fairy Lights across Top Edge */}
+      <div className="xmas-fairy-string" aria-hidden="true">
+        <svg className="xmas-fairy-wire" viewBox="0 0 1200 54" preserveAspectRatio="none">
+          <path
+            d="M0 12 Q300 52 600 12 Q900 52 1200 12"
+            fill="none"
+            stroke="rgba(254, 240, 138, 0.42)"
+            strokeWidth="1.4"
+          />
+        </svg>
+        <div className="xmas-fairy-bulbs">
+          {FAIRY_LIGHTS.map((b) => (
+            <span
+              key={b.id}
+              className="xmas-fairy-bulb"
+              style={{
+                '--bulb-color': b.color,
+                '--bulb-dip': `${b.dip}px`,
+                animationDelay: `${b.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* 60fps Champagne Bokeh + Snowfall + Stardust + 3D Gift Boxes */}
       <canvas ref={snowCanvasRef} className="xmas-snow-canvas" aria-hidden="true" />
 
-      {/* Subtle Skip Button */}
+      {/* Subtle Glass Skip Button */}
       <button
         type="button"
         className="xmas-close-btn"
@@ -491,7 +594,7 @@ export default function ChristmasSplash() {
         ×
       </button>
 
-      {/* Layer 1: 3D Paper-Cut Merry Christmas Title & Welcome to WASHI Ribbon */}
+      {/* Layer 1: 3D Parallax Paper-Cut Merry Christmas Title & Welcome to WASHI Ribbon */}
       <div className="xmas-title-wrap">
         <img
           src="/xmas-title.png"
@@ -500,7 +603,7 @@ export default function ChristmasSplash() {
         />
       </div>
 
-      {/* Tap-to-Open Gift Button (Guarantees 100% Santa Audio on all browsers) */}
+      {/* Sculpted 3D Embossed Cream-Gold Button — "เข้าสู่หน้าเว็บ" (No Emoji) */}
       {phase === 'gate' && (
         <button
           type="button"
@@ -510,8 +613,8 @@ export default function ChristmasSplash() {
             startChristmasShow();
           }}
         >
-          <span className="xmas-gift-bounce">🎁</span>
-          <span>เปิดการ์ดคริสต์มาส</span>
+          <span className="xmas-btn-sheen" aria-hidden="true" />
+          <span className="xmas-btn-label">เข้าสู่หน้าเว็บ</span>
         </button>
       )}
 
@@ -524,7 +627,7 @@ export default function ChristmasSplash() {
         </div>
       )}
 
-      {/* Layer 3: Full-Width 3D Paper-Cut Winter Village */}
+      {/* Layer 3: Full-Width 3D Parallax Paper-Cut Winter Village with Warm Rim Glow */}
       <div className="xmas-village-wrap" aria-hidden="true">
         <img src="/xmas-village.png" alt="" className="xmas-village-img" />
       </div>

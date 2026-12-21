@@ -4899,7 +4899,7 @@ body[data-ocean-theme='moonlight'] footer p {
   color: #e0f2fe;
 }
 
-/* ===== MERRY CHRISTMAS 3D PAPER-CUT ANIMATED SCENE ===== */
+/* ===== MERRY CHRISTMAS 6-LAYER 3D DIORAMA SCENE ===== */
 .xmas-splash {
   position: fixed;
   inset: 0;
@@ -4908,17 +4908,75 @@ body[data-ocean-theme='moonlight'] footer p {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: clamp(16px, 4vh, 42px);
-  background: radial-gradient(
-    circle at 50% 28%,
-    rgba(255, 255, 255, 0.46) 0%,
-    rgba(228, 245, 255, 0.34) 58%,
-    rgba(198, 234, 252, 0.28) 100%
-  );
-  backdrop-filter: blur(5px) saturate(125%);
-  -webkit-backdrop-filter: blur(5px) saturate(125%);
+  padding-top: clamp(28px, 5.5vh, 58px);
+  perspective: 950px;
+  transform-style: preserve-3d;
+  /* Dreamy luminous winter-twilight frosted glass with golden light depth */
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 250, 235, 0.66) 0%, transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(254, 240, 138, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(254, 205, 211, 0.22) 0%, transparent 45%),
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(225, 242, 255, 0.52) 0%,
+      rgba(125, 178, 218, 0.46) 58%,
+      rgba(22, 54, 88, 0.56) 100%
+    );
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
   animation: xmasFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   overflow: hidden;
+}
+
+/* Delicate Warm Champagne Micro Fairy-Light String */
+.xmas-fairy-string {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.xmas-fairy-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.xmas-fairy-bulbs {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 2.5%;
+  width: 100%;
+}
+
+.xmas-fairy-bulb {
+  width: 7px;
+  height: 7px;
+  margin-top: var(--bulb-dip, 14px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 15%, var(--bulb-color) 75%);
+  box-shadow:
+    0 0 8px var(--bulb-color),
+    0 0 18px rgba(254, 240, 138, 0.85),
+    0 0 32px rgba(251, 191, 36, 0.55);
+  animation: xmasFairyTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes xmasFairyTwinkle {
+  0% {
+    opacity: 0.48;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
 }
 
 .xmas-splash.is-leaving {
@@ -4959,28 +5017,84 @@ body[data-ocean-theme='moonlight'] footer p {
   margin-top: 18px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
+  justify-content: center;
+  padding: 13px 40px;
   border-radius: 999px;
-  border: 2px solid #fef08a;
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-  color: #ffffff;
+  border: 2px solid #cfa259;
+  background: linear-gradient(180deg, #fffcf3 0%, #f5e9cf 55%, #ebd9b5 100%);
+  color: #8f1d28;
   font-family: 'Poppins', 'Sarabun', sans-serif;
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   cursor: pointer;
+  overflow: hidden;
+  transform:
+    translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px), 85px)
+    rotateY(calc(var(--px, 0) * 6deg))
+    rotateX(calc(var(--py, 0) * -5deg));
   box-shadow:
-    0 14px 32px rgba(190, 18, 60, 0.36),
-    0 0 24px rgba(254, 240, 138, 0.5);
-  animation: xmasGiftBtnPulse 1.6s ease-in-out infinite;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(180, 134, 62, 0.25),
+    0 5px 0 #c6984e,
+    0 7px 0 rgba(138, 96, 36, 0.45),
+    0 18px 34px rgba(14, 34, 58, 0.28),
+    0 0 28px rgba(254, 240, 138, 0.55);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.xmas-btn-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.85) 48%,
+    rgba(254, 240, 138, 0.45) 54%,
+    transparent 76%
+  );
+  transform: translateX(-140%);
+  animation: xmasBtnSheen 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes xmasBtnSheen {
+  0%,
+  35% {
+    transform: translateX(-140%);
+  }
+  75%,
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+.xmas-btn-label {
+  position: relative;
+  z-index: 1;
 }
 
 .xmas-enter-gift-btn:hover {
-  transform: scale(1.06);
+  background: linear-gradient(180deg, #ffffff 0%, #faf0d8 55%, #f0e0bc 100%);
+  transform:
+    translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px - 3px), 105px)
+    scale(1.05);
   box-shadow:
-    0 18px 38px rgba(190, 18, 60, 0.45),
-    0 0 32px rgba(254, 240, 138, 0.7);
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    0 7px 0 #c6984e,
+    0 10px 0 rgba(138, 96, 36, 0.4),
+    0 24px 44px rgba(14, 34, 58, 0.32),
+    0 0 40px rgba(254, 240, 138, 0.8);
+}
+
+.xmas-enter-gift-btn:active {
+  transform:
+    translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px + 3px), 70px)
+    scale(0.99);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 2px 0 #c6984e,
+    0 8px 16px rgba(14, 34, 58, 0.2);
 }
 
 .xmas-gift-bounce {
@@ -5038,22 +5152,29 @@ body[data-ocean-theme='moonlight'] footer p {
   transform: scale(1.08);
 }
 
-/* Layer 1: Paper-Cut Title & Ribbon */
+/* Layer 1: Deep 3D Parallax Paper-Cut Title & Ribbon */
 .xmas-title-wrap {
   position: relative;
   z-index: 5;
   width: min(640px, 90vw);
   display: flex;
   justify-content: center;
+  transform:
+    translate3d(calc(var(--px, 0) * -22px), calc(var(--py, 0) * -12px), 65px)
+    rotateY(calc(var(--px, 0) * 8deg))
+    rotateX(calc(var(--py, 0) * -6deg));
+  transition: transform 0.22s ease-out;
   animation: xmasTitlePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .xmas-title-img {
   width: 100%;
   height: auto;
-  max-height: 38vh;
+  max-height: 36vh;
   object-fit: contain;
-  filter: drop-shadow(0 12px 24px rgba(15, 41, 66, 0.08));
+  filter:
+    drop-shadow(0 22px 32px rgba(12, 32, 56, 0.24))
+    drop-shadow(0 0 28px rgba(254, 240, 138, 0.48));
   user-select: none;
   pointer-events: none;
 }
@@ -5095,25 +5216,25 @@ body[data-ocean-theme='moonlight'] footer p {
 
 @keyframes xmasSantaDriveIn {
   from {
-    transform: translate3d(calc(-50vw - 260px), 12px, 0);
+    transform: translate3d(calc(-50vw - 260px), 24px, -180px) scale(0.68) rotateY(-22deg);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 70px) scale(1.06) rotateY(0deg);
   }
 }
 
 @keyframes xmasSantaParkHop {
   0% {
-    transform: translate3d(-50%, 0, 0) scale(1);
+    transform: translate3d(-50%, 0, 70px) scale(1.06);
   }
   35% {
-    transform: translate3d(-50%, -18px, 0) scale(1.06) rotate(-2deg);
+    transform: translate3d(-50%, -22px, 110px) scale(1.14) rotate(-2.5deg);
   }
   70% {
-    transform: translate3d(-50%, 4px, 0) scale(0.98) rotate(1deg);
+    transform: translate3d(-50%, 5px, 65px) scale(1.02) rotate(1.2deg);
   }
   100% {
-    transform: translate3d(-50%, 0, 0) scale(1);
+    transform: translate3d(-50%, 0, 75px) scale(1.06);
   }
 }
 
@@ -5162,29 +5283,36 @@ body[data-ocean-theme='moonlight'] footer p {
   user-select: none;
 }
 
-/* Layer 3: Full-Width 3D Paper-Cut Village (Edge-to-Edge) */
+/* Layer 3: Full-Width Deep 3D Parallax Paper-Cut Village */
 .xmas-village-wrap {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: -3.5%;
+  right: -3.5%;
+  bottom: -6px;
   z-index: 4;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   pointer-events: none;
+  transform:
+    translate3d(calc(var(--px, 0) * 28px), calc(var(--py, 0) * 10px), 30px)
+    rotateY(calc(var(--px, 0) * -4deg))
+    rotateX(calc(var(--py, 0) * 3deg));
+  transition: transform 0.22s ease-out;
   animation: xmasVillageRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .xmas-village-img {
-  width: 100vw;
+  width: 100%;
   max-width: none;
   height: auto;
   max-height: 48vh;
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: drop-shadow(0 -6px 18px rgba(15, 41, 66, 0.08));
+  filter:
+    drop-shadow(0 -10px 26px rgba(15, 38, 64, 0.22))
+    drop-shadow(0 0 28px rgba(254, 240, 138, 0.35));
   user-select: none;
 }
 
