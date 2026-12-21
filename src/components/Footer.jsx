@@ -8,7 +8,7 @@ export default function Footer() {
     <footer>
       <div className="container">
         <p>
-          Made with <span>🌸</span> by <span>{personalInfo.fullName}</span>{' '}
+          Made with <span>🌊</span> by <span>{personalInfo.fullName}</span>{' '}
           &nbsp;·&nbsp; {CURRENT_YEAR}
         </p>
       </div>

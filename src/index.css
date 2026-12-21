@@ -5801,11 +5801,13 @@ footer p span {
     top: 100%;
     left: 0;
     right: 0;
-    background: rgba(253, 232, 240, 0.97);
-    backdrop-filter: blur(20px);
+    background: rgba(246, 252, 255, 0.88);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
     padding: 20px 24px;
     gap: 16px;
-    border-bottom: 1px solid var(--rose);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 16px 36px rgba(22, 42, 58, 0.12);
   }
   .stats-grid,
   .techstack-grid {
@@ -5912,4 +5914,50 @@ footer p span {
     opacity: 0;
     transform: translate(var(--sx2), var(--sy2)) scale(0.5) rotate(var(--srot2));
   }
+}
+
+/* ===== MOONLIGHT THEME TEXT CONTRAST ===== */
+body[data-ocean-theme='moonlight'] .hero-content h1 {
+  color: #f0f9ff;
+  text-shadow: 0 4px 20px rgba(7, 20, 36, 0.55);
+}
+
+body[data-ocean-theme='moonlight'] .hero-content .hero-role {
+  color: #7dd3fc;
+  text-shadow: 0 2px 12px rgba(7, 20, 36, 0.5);
+}
+
+body[data-ocean-theme='moonlight'] .hero-content p {
+  color: rgba(236, 248, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(7, 20, 36, 0.55);
+}
+
+body[data-ocean-theme='moonlight'] .section-title {
+  color: #f0f9ff;
+  text-shadow: 0 4px 18px rgba(7, 20, 36, 0.55);
+}
+
+body[data-ocean-theme='moonlight'] .section-tag {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(186, 230, 253, 0.35);
+  color: #e0f2fe;
+}
+
+body[data-ocean-theme='moonlight'] .hero-greeting {
+  color: #fbcfe8;
+  text-shadow: 0 2px 10px rgba(7, 20, 36, 0.5);
+}
+
+body[data-ocean-theme='moonlight'] .btn-outline {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0e2130;
+}
+
+body[data-ocean-theme='moonlight'] footer {
+  background: rgba(10, 28, 46, 0.52);
+  border-top-color: rgba(186, 230, 253, 0.22);
+}
+
+body[data-ocean-theme='moonlight'] footer p {
+  color: #e0f2fe;
 }

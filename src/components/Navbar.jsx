@@ -52,7 +52,13 @@ export default function Navbar({ oceanTheme = 'day', onCycleTheme }) {
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
       <div className="container nav-inner">
-        <div className="nav-logo">WASHI</div>
+        <a
+          href="#hero"
+          className="nav-logo"
+          onClick={(e) => handleLinkClick(e, '#hero')}
+        >
+          WASHI
+        </a>
 
         <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
           {navItems.map((item) => (

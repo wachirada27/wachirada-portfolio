@@ -150,6 +150,13 @@ export default function App() {
   };
 
   useEffect(() => {
+    document.body.dataset.oceanTheme = oceanTheme;
+    return () => {
+      delete document.body.dataset.oceanTheme;
+    };
+  }, [oceanTheme]);
+
+  useEffect(() => {
     return () => {
       if (audioRef.current?.ctx) {
         audioRef.current.ctx.close();
