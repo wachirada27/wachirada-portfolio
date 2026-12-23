@@ -117,8 +117,17 @@ function playTreeSparkleChime() {
   }
 }
 
+function isChristmasActive() {
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('preview') === 'xmas') return true;
+    if (params.get('preview') === 'newyear') return false;
+  }
+  return new Date().getMonth() === 11; // December
+}
+
 export default function ChristmasSplash() {
-  const [phase, setPhase] = useState('idle'); // 'idle' | 'exploding' | 'leaving' | 'gone'
+  const [phase, setPhase] = useState(() => (isChristmasActive() ? 'idle' : 'gone')); // 'idle' | 'exploding' | 'leaving' | 'gone'
   const canvasRef = useRef(null);
   const explodeRef = useRef(false);
   const mouseRef = useRef({

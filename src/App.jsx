@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PondBackground from './components/PondBackground';
 import ChristmasSplash from './components/ChristmasSplash';
+import NewYearSplash from './components/NewYearSplash';
 
 const THEME_ORDER = ['day', 'sunset', 'moonlight'];
 
@@ -220,6 +221,7 @@ export default function App() {
   return (
     <>
       <ChristmasSplash />
+      <NewYearSplash />
 
       <PondBackground theme={oceanTheme} />
 
